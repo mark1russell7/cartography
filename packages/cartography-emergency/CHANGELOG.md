@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12
+
+An automated dependency update changes the shipped files, so this PATCH ships them.
+
 ## 0.1.11
 
 - It uses cartography 0.2.0. Its API does not change.

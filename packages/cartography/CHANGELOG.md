@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+The release train changes the range of `@mark1russell7/text` to a version outside the old range. The public types do not name @mark1russell7/text.
+
 ## 0.2.0
 
 - The region of `atlasRegionPages` can be a union of regions (`AtlasUnion`, kind `union`). The atlas keeps each page that shows a part of one of the regions. A region of a union can also be a union.
