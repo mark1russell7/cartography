@@ -419,4 +419,55 @@ describe("atlasRegionPages", () => {
     expect(code({ ...BENT, scale: 0 })).toBe("frame");
     expect(code({ ...PAGES, region: { kind: "polygon", rings: [[at(0, 0), at(10, 0), at(10, 10)]] } })).toBeUndefined();
   });
+
+  describe("a union of regions", () => {
+    const ids = (atlas: { pages: readonly { id: string }[] }): string[] => atlas.pages.map((page) => page.id);
+    /** This function tells if a point of the plane, in kilometres, is on a page of the atlas. */
+    const onPage = (atlas: { pages: readonly { frame: { center: LatLon } }[] }, xKm: number, yKm: number): boolean =>
+      atlas.pages.some((page) => {
+        const center = projection.toPlane(page.frame.center);
+        return Math.abs(xKm * 1000 - center.x) <= PAGES.widthMm / 2 / MM_PER_METER && Math.abs(yKm * 1000 - center.y) <= PAGES.heightMm / 2 / MM_PER_METER;
+      });
+    // Two routes between the same two places: the fast route goes to the east of the slow route.
+    const FAST = [at(-30, -30), at(10, -20), at(30, 30)];
+    const SLOW = [at(-30, -30), at(-35, 10), at(-10, 40), at(30, 30)];
+    const corridor = (line: readonly LatLon[]): AtlasRegion => ({ kind: "corridor", line, halfWidthMeters: 1000 });
+
+    it("gives the pages of the region alone for a union of one region", () => {
+      for (const region of [BENT.region, L_SHAPE.region, { kind: "circle", center: MIDDLE, radiusMeters: 30_000 } as const]) {
+        const alone = atlasRegionPages({ ...PAGES, region });
+        const union = atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [region] } });
+        expect(ids(union)).toEqual(ids(alone));
+        expect([union.columns, union.rows]).toEqual([alone.columns, alone.rows]);
+      }
+    });
+
+    it("shows each point of each route of a pair", () => {
+      const fast = atlasRegionPages({ ...PAGES, region: corridor(FAST) });
+      const both = atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [corridor(FAST), corridor(SLOW)] } });
+      // The corridor of the fast route alone leaves a part of the slow route off its pages.
+      const along = (line: readonly LatLon[]): [number, number][] =>
+        line.slice(1).flatMap((end, index) => {
+          const a = projection.toPlane(line[index]!);
+          const b = projection.toPlane(end);
+          return Array.from({ length: 50 }, (_, step): [number, number] => [(a.x + ((b.x - a.x) * step) / 49) / 1000, (a.y + ((b.y - a.y) * step) / 49) / 1000]);
+        });
+      expect(along(SLOW).every(([x, y]) => onPage(fast, x, y))).toBe(false);
+      expect([...along(FAST), ...along(SLOW)].every(([x, y]) => onPage(both, x, y))).toBe(true);
+      expect(both.pages.length).toBeGreaterThan(fast.pages.length);
+    });
+
+    it("places a circle away from the middle of the grid, and gives the same pages for a nested union", () => {
+      const circle: AtlasRegion = { kind: "circle", center: at(60, 0), radiusMeters: 5000 };
+      const union = atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [corridor(FAST), circle] } });
+      expect(onPage(union, 60, 0) && onPage(union, 64, 0) && onPage(union, 60, -4)).toBe(true);
+      const nested = atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [{ kind: "union", regions: [corridor(FAST)] }, circle] } });
+      expect(ids(nested)).toEqual(ids(union));
+    });
+
+    it("refuses an empty union and a union with a region that is not correct", () => {
+      expect(() => atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [] } })).toThrow(MapError);
+      expect(() => atlasRegionPages({ ...PAGES, region: { kind: "union", regions: [corridor([])] } })).toThrow(/no point/);
+    });
+  });
 });
