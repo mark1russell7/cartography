@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- The region of `atlasRegionPages` can be a union of regions (`AtlasUnion`, kind `union`). The atlas keeps each page that shows a part of one of the regions. A region of a union can also be a union.
+- The type `AtlasRegion` has the new kind `union`. A `switch` over all the kinds of `AtlasRegion` needs a case for it, so the version is a MINOR before 1.0.0.
+- A circle, a corridor and a polygon alone give the same pages as before.
+
 ## 0.1.10
 
 - `atlasRegionPages` gives the pages of an atlas of a region: a circle, a corridor along a line, or a polygon with holes. The atlas keeps only the pages that show a part of the region.

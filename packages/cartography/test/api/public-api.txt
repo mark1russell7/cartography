@@ -15,6 +15,7 @@ type AtlasPlan: dist/index.d.ts#AtlasPlan
 type AtlasPolygon: dist/index.d.ts#AtlasPolygon
 type AtlasRegion: dist/index.d.ts#AtlasRegion
 type AtlasRegionPlan: dist/index.d.ts#AtlasRegionPlan
+type AtlasUnion: dist/index.d.ts#AtlasUnion
 type AttributionOptions: dist/index.d.ts#AttributionOptions
 EDGE_TEXT_MM: dist/index.d.ts#EDGE_TEXT_MM
 type EdgeMark: dist/index.d.ts#EdgeMark
@@ -147,7 +148,7 @@ interface AtlasPolygon {
 }
 
 ### dist/index.d.ts#AtlasRegion
-type AtlasRegion = AtlasCircle | AtlasCorridor | AtlasPolygon;
+type AtlasRegion = AtlasCircle | AtlasCorridor | AtlasPolygon | AtlasUnion;
 
 ### dist/index.d.ts#AtlasRegionPlan
 interface AtlasRegionPlan {
@@ -157,6 +158,12 @@ interface AtlasRegionPlan {
   readonly widthMm: number;
   readonly heightMm: number;
   readonly overlapMm?: number | undefined;
+}
+
+### dist/index.d.ts#AtlasUnion
+interface AtlasUnion {
+  readonly kind: "union";
+  readonly regions: readonly AtlasRegion[];
 }
 
 ### dist/index.d.ts#AttributionOptions

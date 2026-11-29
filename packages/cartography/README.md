@@ -208,6 +208,7 @@ const index = atlasIndexFrame(atlas, 190, 120);
 | `circle` | `center`, `radiusMeters` | The same pages as `atlasPages`. |
 | `corridor` | `line`, `halfWidthMeters` | Each page whose rectangle is nearer to the line than the half-width. |
 | `polygon` | `rings` | Each page whose inside has a common point with the inside of the polygon. |
+| `union` | `regions` | Each page that shows a part of one of the regions. For example, the corridors of two routes between the same places. |
 
 - The grid is on the plane of the projection. Each part of the line and each side of a ring is straight on that plane.
 - For a corridor or a polygon, the middle of the grid is the middle of the box of the region on the plane.

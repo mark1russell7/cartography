@@ -66,8 +66,19 @@ export interface AtlasPolygon {
   readonly rings: readonly (readonly LatLon[])[];
 }
 
-/** The region of an atlas on the Earth: a circle, a corridor along a line, or a polygon. */
-export type AtlasRegion = AtlasCircle | AtlasCorridor | AtlasPolygon;
+/**
+ * A union of regions: the points that are in one or more of the regions. For example, the corridors of two routes
+ * between the same places give one atlas that shows each route.
+ */
+export interface AtlasUnion {
+  /** The kind of the region. */
+  readonly kind: "union";
+  /** The regions of the union. A region of the list can also be a union. */
+  readonly regions: readonly AtlasRegion[];
+}
+
+/** The region of an atlas on the Earth: a circle, a corridor along a line, a polygon, or a union of regions. */
+export type AtlasRegion = AtlasCircle | AtlasCorridor | AtlasPolygon | AtlasUnion;
 
 /** The plan of an atlas of a region: the region, the scale and the size of the map on each page. */
 export interface AtlasRegionPlan {
@@ -124,6 +135,7 @@ export interface RegionAtlas {
   /**
    * The point on the Earth at the middle of the grid. For a circle, it is the center.
    * For a corridor or a polygon, it is the middle of the box of the region on the plane.
+   * For a union, it is the middle of the box of the points of its regions on the plane, with the center of each circle.
    */
   readonly middle: LatLon;
   /** The number of columns of the grid. */
@@ -174,6 +186,7 @@ export function atlasPages(plan: AtlasPlan): Atlas {
  * - The atlas keeps only the pages that show a part of the region. Only kept pages are neighbors.
  * - A page shows a part of a corridor when the distance from its rectangle to the line is less than the half-width, on the paper.
  * - A page shows a part of a polygon when the inside of its rectangle and the inside of the polygon have a common point.
+ * - A page shows a part of a union when it shows a part of one of its regions.
  *
  * @throws MapError - The code is `frame` or `atlas`.
  */
@@ -274,8 +287,12 @@ function checkRegion(region: AtlasRegion): void {
         if (openRing(ring).length < 3) throw new MapError("atlas", `The ring ${index} of the polygon has fewer than 3 points`);
       });
       return;
+    case "union":
+      if (region.regions.length === 0) throw new MapError("atlas", "The union has no region");
+      region.regions.forEach(checkRegion);
+      return;
     default:
-      throw new MapError("atlas", `The kind ${String((region as { kind?: unknown }).kind)} of the region is not circle, corridor or polygon`);
+      throw new MapError("atlas", `The kind ${String((region as { kind?: unknown }).kind)} of the region is not circle, corridor, polygon or union`);
   }
 }
 
@@ -286,27 +303,60 @@ function openRing(ring: readonly LatLon[]): readonly LatLon[] {
   return ring.length > 1 && first !== undefined && last !== undefined && first.lat === last.lat && first.lon === last.lon ? ring.slice(0, -1) : ring;
 }
 
-/** This function gives the shape of a region on the paper, at the scale of the middle of its grid. */
-function regionShape(plan: PageSpec, region: AtlasRegion): RegionShape {
+/** This function gives the points of a region that set the middle of its grid. A circle gives its center, and a line or a ring gives each point. */
+function regionPoints(region: AtlasRegion): readonly LatLon[] {
+  switch (region.kind) {
+    case "circle":
+      return [region.center];
+    case "corridor":
+      return region.line;
+    case "polygon":
+      return region.rings.flatMap(openRing);
+    case "union":
+      return region.regions.flatMap(regionPoints);
+  }
+}
+
+/**
+ * This function gives the shape of a region on the paper, at the scale of the middle of its grid. The middle is the
+ * middle of the grid of a union that holds the region. Without it, the function uses the middle of the region.
+ */
+function regionShape(plan: PageSpec, region: AtlasRegion, at?: LatLon): RegionShape {
   const spec = frameSpec(plan);
   const halfW = plan.widthMm / 2;
   const halfH = plan.heightMm / 2;
-  if (region.kind === "circle") {
-    const view = frameView({ ...spec, center: region.center });
-    const radiusMm = region.radiusMeters * view.mmPerMeter;
+  if (region.kind === "union") {
+    const middle = at ?? boxMiddle(plan.projection, regionPoints(region));
+    const shapes = region.regions.map((part) => regionShape(plan, part, middle));
     return {
-      middle: region.center,
-      boxWidthMm: 2 * radiusMm,
-      boxHeightMm: 2 * radiusMm,
+      middle,
+      boxWidthMm: Math.max(...shapes.map((shape) => shape.boxWidthMm)),
+      boxHeightMm: Math.max(...shapes.map((shape) => shape.boxHeightMm)),
+      shows: (x, y) => shapes.some((shape) => shape.shows(x, y)),
+    };
+  }
+  if (region.kind === "circle") {
+    const middle = at ?? region.center;
+    const view = frameView({ ...spec, center: middle });
+    const radiusMm = region.radiusMeters * view.mmPerMeter;
+    // The center of the circle on the paper. It is (0, 0) when the circle has the middle of the grid at its center.
+    const origin = plan.projection.toPlane(middle);
+    const plane = plan.projection.toPlane(region.center);
+    const cx = at === undefined ? 0 : (plane.x - origin.x) * view.mmPerPlaneMeter;
+    const cy = at === undefined ? 0 : (plane.y - origin.y) * view.mmPerPlaneMeter;
+    return {
+      middle,
+      boxWidthMm: 2 * (Math.abs(cx) + radiusMm),
+      boxHeightMm: 2 * (Math.abs(cy) + radiusMm),
       shows: (x, y) => {
-        const dx = Math.max(Math.abs(x) - halfW, 0);
-        const dy = Math.max(Math.abs(y) - halfH, 0);
+        const dx = Math.max(Math.abs(x - cx) - halfW, 0);
+        const dy = Math.max(Math.abs(y - cy) - halfH, 0);
         return dx * dx + dy * dy < radiusMm * radiusMm;
       },
     };
   }
   const rings = region.kind === "corridor" ? [region.line] : region.rings.map(openRing);
-  const middle = boxMiddle(plan.projection, rings.flat());
+  const middle = at ?? boxMiddle(plan.projection, rings.flat());
   const view = frameView({ ...spec, center: middle });
   const origin = plan.projection.toPlane(middle);
   const onPaper = (point: LatLon): Point => {

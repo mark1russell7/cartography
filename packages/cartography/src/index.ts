@@ -19,6 +19,7 @@ export {
   type AtlasPage,
   type AtlasPlan,
   type AtlasPolygon,
+  type AtlasUnion,
   type AtlasRegion,
   type AtlasRegionPlan,
   type RegionAtlas,
