@@ -8,8 +8,13 @@
 
 ATLAS_OVERLAP_MM: dist/index.d.ts#ATLAS_OVERLAP_MM
 type Atlas: dist/index.d.ts#Atlas
+type AtlasCircle: dist/index.d.ts#AtlasCircle
+type AtlasCorridor: dist/index.d.ts#AtlasCorridor
 type AtlasPage: dist/index.d.ts#AtlasPage
 type AtlasPlan: dist/index.d.ts#AtlasPlan
+type AtlasPolygon: dist/index.d.ts#AtlasPolygon
+type AtlasRegion: dist/index.d.ts#AtlasRegion
+type AtlasRegionPlan: dist/index.d.ts#AtlasRegionPlan
 type AttributionOptions: dist/index.d.ts#AttributionOptions
 EDGE_TEXT_MM: dist/index.d.ts#EDGE_TEXT_MM
 type EdgeMark: dist/index.d.ts#EdgeMark
@@ -43,6 +48,7 @@ type PathOptions: dist/index.d.ts#PathOptions
 type PlacedLabel: dist/index.d.ts#PlacedLabel
 type PointStyle: dist/index.d.ts#PointStyle
 type PointSymbol: dist/index.d.ts#PointSymbol
+type RegionAtlas: dist/index.d.ts#RegionAtlas
 type RenderOptions: dist/index.d.ts#RenderOptions
 SCALE_BAR_ROW_MM: dist/index.d.ts#SCALE_BAR_ROW_MM
 type ScaleBarLength: dist/index.d.ts#ScaleBarLength
@@ -53,6 +59,7 @@ type Style: dist/index.d.ts#Style
 atlasIndexFrame: dist/index.d.ts#atlasIndexFrame
 atlasOutlines: dist/index.d.ts#atlasOutlines
 atlasPages: dist/index.d.ts#atlasPages
+atlasRegionPages: dist/index.d.ts#atlasRegionPages
 attributionLines: dist/index.d.ts#attributionLines
 checkFilter: dist/index.d.ts#checkFilter
 checkFrame: dist/index.d.ts#checkFrame
@@ -99,6 +106,20 @@ interface Atlas {
   readonly pages: readonly AtlasPage[];
 }
 
+### dist/index.d.ts#AtlasCircle
+interface AtlasCircle {
+  readonly kind: "circle";
+  readonly center: LatLon;
+  readonly radiusMeters: number;
+}
+
+### dist/index.d.ts#AtlasCorridor
+interface AtlasCorridor {
+  readonly kind: "corridor";
+  readonly line: readonly LatLon[];
+  readonly halfWidthMeters: number;
+}
+
 ### dist/index.d.ts#AtlasPage
 interface AtlasPage {
   readonly id: string;
@@ -113,6 +134,25 @@ interface AtlasPlan {
   readonly projection: Projection;
   readonly center: LatLon;
   readonly radiusMeters: number;
+  readonly scale: number;
+  readonly widthMm: number;
+  readonly heightMm: number;
+  readonly overlapMm?: number | undefined;
+}
+
+### dist/index.d.ts#AtlasPolygon
+interface AtlasPolygon {
+  readonly kind: "polygon";
+  readonly rings: readonly (readonly LatLon[])[];
+}
+
+### dist/index.d.ts#AtlasRegion
+type AtlasRegion = AtlasCircle | AtlasCorridor | AtlasPolygon;
+
+### dist/index.d.ts#AtlasRegionPlan
+interface AtlasRegionPlan {
+  readonly projection: Projection;
+  readonly region: AtlasRegion;
   readonly scale: number;
   readonly widthMm: number;
   readonly heightMm: number;
@@ -344,6 +384,15 @@ interface PointStyle {
 ### dist/index.d.ts#PointSymbol
 type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
 
+### dist/index.d.ts#RegionAtlas
+interface RegionAtlas {
+  readonly plan: AtlasRegionPlan;
+  readonly middle: LatLon;
+  readonly columns: number;
+  readonly rows: number;
+  readonly pages: readonly AtlasPage[];
+}
+
 ### dist/index.d.ts#RenderOptions
 interface RenderOptions {
   readonly labelFont?: LabelFont;
@@ -384,13 +433,16 @@ interface Style {
 }
 
 ### dist/index.d.ts#atlasIndexFrame
-export declare function atlasIndexFrame(atlas: Atlas, widthMm: number, heightMm: number): Frame;
+export declare function atlasIndexFrame(atlas: Atlas | RegionAtlas, widthMm: number, heightMm: number): Frame;
 
 ### dist/index.d.ts#atlasOutlines
-export declare function atlasOutlines(atlas: Atlas, pointsPerEdge?: number): Feature[];
+export declare function atlasOutlines(atlas: Atlas | RegionAtlas, pointsPerEdge?: number): Feature[];
 
 ### dist/index.d.ts#atlasPages
 export declare function atlasPages(plan: AtlasPlan): Atlas;
+
+### dist/index.d.ts#atlasRegionPages
+export declare function atlasRegionPages(plan: AtlasRegionPlan): RegionAtlas;
 
 ### dist/index.d.ts#attributionLines
 export declare function attributionLines(map: MapDocument): string[];
@@ -399,7 +451,7 @@ export declare function attributionLines(map: MapDocument): string[];
 export declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
 
 ### dist/index.d.ts#checkFrame
-export declare function checkFrame(frame: Frame): void;
+export declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
 
 ### dist/index.d.ts#checkLabelRule
 export declare function checkLabelRule(rule: LabelRule, layer: string): void;

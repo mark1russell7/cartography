@@ -46,8 +46,8 @@ export interface FrameView {
   readonly northDegrees: number;
 }
 
-/** This function refuses a frame with a scale or a size that is not a finite number more than 0. */
-export function checkFrame(frame: Frame): void {
+/** This function refuses a frame with a scale or a size that is not a finite number more than 0. It reads only the scale and the size. */
+export function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void {
   for (const [name, value] of [
     ["scale", frame.scale],
     ["width", frame.widthMm],
@@ -158,7 +158,8 @@ export function frameAround(points: readonly LatLon[], options: FrameAroundOptio
   const margin = options.marginMm ?? 0;
   if (points.length === 0) throw new MapError("frame", "The frame has no point to show");
   if (!(Number.isFinite(margin) && margin >= 0)) throw new MapError("frame", `The margin ${margin} is not a finite number from 0`);
-  checkFrame({ projection: options.projection(points[0]!), center: points[0]!, scale: 1, widthMm, heightMm: heightMm ?? 1 });
+  const first: Frame = { projection: options.projection(points[0]!), center: points[0]!, scale: 1, widthMm, heightMm: heightMm ?? 1 };
+  checkFrame(first);
   const halfWidth = widthMm / 2 - margin;
   const halfHeight = heightMm === undefined ? Number.POSITIVE_INFINITY : heightMm / 2 - margin;
   if (halfWidth <= 0 || halfHeight <= 0) throw new MapError("frame", `The margin ${margin} mm leaves no space in the frame`);

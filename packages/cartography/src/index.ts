@@ -11,10 +11,17 @@ export {
   atlasIndexFrame,
   atlasOutlines,
   atlasPages,
+  atlasRegionPages,
   columnName,
   type Atlas,
+  type AtlasCircle,
+  type AtlasCorridor,
   type AtlasPage,
   type AtlasPlan,
+  type AtlasPolygon,
+  type AtlasRegion,
+  type AtlasRegionPlan,
+  type RegionAtlas,
 } from "./atlas.ts";
 export { MapError, type MapErrorCode } from "./errors.ts";
 export { checkFilter, geometryKind, matchesFilter, type Filter, type FilterValue, type GeometryKind } from "./filter.ts";

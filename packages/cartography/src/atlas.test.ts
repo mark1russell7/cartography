@@ -1,7 +1,20 @@
 import { geodesicDirect, type LatLon } from "@mark1russell7/geo";
 import { azimuthalEquidistant } from "@mark1russell7/geo/projection";
+import { pointInRings, segmentsCross, type Rect } from "@mark1russell7/layout-contract";
+import { mulberry32, seedOf } from "@mark1russell7/rigor-generators";
 import { describe, expect, it } from "vitest";
-import { ATLAS_OVERLAP_MM, atlasIndexFrame, atlasOutlines, atlasPages, columnName, type AtlasPlan } from "./atlas.ts";
+import {
+  ATLAS_OVERLAP_MM,
+  atlasIndexFrame,
+  atlasOutlines,
+  atlasPages,
+  atlasRegionPages,
+  columnName,
+  type AtlasPlan,
+  type AtlasRegion,
+  type AtlasRegionPlan,
+  type RegionAtlas,
+} from "./atlas.ts";
 import { MapError } from "./errors.ts";
 import { frameView, type PaperPoint } from "./frame.ts";
 
@@ -164,5 +177,246 @@ describe("atlasIndexFrame", () => {
     const bottom = Math.max(...corners.map((corner) => corner.y));
     expect(top).toBeCloseTo(0, 2);
     expect(bottom).toBeCloseTo(120, 2);
+  });
+});
+
+describe("atlasRegionPages", () => {
+  // A made-up middle. It is not the place of a person.
+  const MIDDLE: LatLon = { lat: 10, lon: 20 };
+  const projection = azimuthalEquidistant(MIDDLE);
+  const PAGES = { projection, scale: 63_360, widthMm: 190, heightMm: 230 } as const;
+  const MM_PER_METER = 1000 / PAGES.scale;
+  /** This function gives the point on the Earth at a point of the plane, in kilometres. */
+  const at = (xKm: number, yKm: number): LatLon => projection.fromPlane({ x: xKm * 1000, y: yKm * 1000 });
+  // A line with two bends, approximately 60 km long, and a corridor of 1 km on each side.
+  const BENT: AtlasRegionPlan = { ...PAGES, region: { kind: "corridor", line: [at(-21, -21), at(0, 0), at(19.7, 3.5), at(21.4, 13.3)], halfWidthMeters: 1000 } };
+  // A long thin diagonal corridor: 200 km from the south-west to the north-east.
+  const DIAGONAL: AtlasRegionPlan = { ...PAGES, region: { kind: "corridor", line: [at(-70.7, -70.7), at(70.7, 70.7)], halfWidthMeters: 1000 } };
+  // A concave polygon in the shape of an L, and a square with a large hole.
+  const L_RINGS = [[at(-30, -20), at(30, -20), at(30, 0), at(0, 0), at(0, 25), at(-30, 25), at(-30, -20)]];
+  const L_SHAPE: AtlasRegionPlan = { ...PAGES, region: { kind: "polygon", rings: L_RINGS } };
+  const FRAME_RINGS = [
+    [at(-40, -40), at(40, -40), at(40, 40), at(-40, 40)],
+    [at(-25, -25), at(-25, 25), at(25, 25), at(25, -25)],
+  ];
+  const FRAME_SHAPE: AtlasRegionPlan = { ...PAGES, region: { kind: "polygon", rings: FRAME_RINGS } };
+
+  /** This function gives the rectangle of each page on the paper of a frame at the middle of the grid. The y axis points down. */
+  const pageRects = (atlas: RegionAtlas): { readonly id: string; readonly rect: Rect }[] => {
+    const view = frameView({ ...PAGES, center: atlas.middle });
+    return atlas.pages.map((page) => {
+      const center = view.toPaper(page.frame.center);
+      return { id: page.id, rect: { x: center.x - PAGES.widthMm / 2, y: center.y - PAGES.heightMm / 2, w: PAGES.widthMm, h: PAGES.heightMm } };
+    });
+  };
+  const inRect = (point: PaperPoint, rect: Rect): boolean => point.x >= rect.x && point.x <= rect.x + rect.w && point.y >= rect.y && point.y <= rect.y + rect.h;
+  const toRect = (point: PaperPoint, rect: Rect): number =>
+    Math.hypot(Math.max(rect.x - point.x, 0, point.x - rect.x - rect.w), Math.max(rect.y - point.y, 0, point.y - rect.y - rect.h));
+  /** This function tells if each point of a seeded draw is on a page of the atlas. */
+  const allOnPages = (atlas: RegionAtlas, points: readonly LatLon[]): void => {
+    const views = atlas.pages.map((page) => frameView(page.frame));
+    points.forEach((point, i) => {
+      expect(views.some((view) => inside(view.toPaper(point), PAGES.widthMm, PAGES.heightMm)), `point ${i}`).toBe(true);
+    });
+  };
+  /** This function gives a seeded draw of points in a corridor, on the plane of the projection. */
+  const corridorDraw = (plan: AtlasRegionPlan, seed: string, count: number): LatLon[] => {
+    if (plan.region.kind !== "corridor") throw new Error("not a corridor");
+    const random = mulberry32(seedOf(seed));
+    const view = frameView({ ...PAGES, center: atlasRegionPages(plan).middle });
+    const halfPlane = plan.region.halfWidthMeters * (view.mmPerMeter / view.mmPerPlaneMeter);
+    const line = plan.region.line.map((point) => projection.toPlane(point));
+    return Array.from({ length: count }, () => {
+      const k = Math.min(line.length - 2, Math.floor(random() * (line.length - 1)));
+      const a = line[k]!;
+      const b = line[k + 1]!;
+      const t = random();
+      const r = 0.999 * halfPlane * Math.sqrt(random());
+      const angle = 2 * Math.PI * random();
+      return projection.fromPlane({ x: a.x + t * (b.x - a.x) + r * Math.cos(angle), y: a.y + t * (b.y - a.y) + r * Math.sin(angle) });
+    });
+  };
+  /** This function gives a seeded draw of points in a polygon, on the plane of the projection. */
+  const polygonDraw = (rings: readonly (readonly LatLon[])[], seed: string, count: number): LatLon[] => {
+    const random = mulberry32(seedOf(seed));
+    const plane = rings.map((ring) => ring.map((point) => projection.toPlane(point)).map((p) => [p.x, p.y] as const));
+    const xs = plane[0]!.map((p) => p[0]);
+    const ys = plane[0]!.map((p) => p[1]);
+    const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const points: LatLon[] = [];
+    while (points.length < count) {
+      const x = minX + random() * (maxX - minX);
+      const y = minY + random() * (maxY - minY);
+      if (pointInRings(x, y, plane)) points.push(projection.fromPlane({ x, y }));
+    }
+    return points;
+  };
+  /** This function tells if the neighbors agree in both directions, and the edges of neighbor pages agree to 0.01 mm. */
+  const neighborsAgree = (atlas: RegionAtlas): void => {
+    const byId = new Map(atlas.pages.map((page) => [page.id, page]));
+    for (const page of atlas.pages) {
+      for (const [edge, back] of [["top", "bottom"], ["right", "left"], ["bottom", "top"], ["left", "right"]] as const) {
+        const id = page.neighbors[edge];
+        if (id !== undefined) expect(byId.get(id)?.neighbors[back]).toBe(page.id);
+      }
+      const view = frameView(page.frame);
+      const east = page.neighbors.right === undefined ? undefined : byId.get(page.neighbors.right);
+      if (east !== undefined) {
+        const there = frameView(east.frame).toPaper(view.fromPaper({ x: PAGES.widthMm - ATLAS_OVERLAP_MM / 2, y: 40 }));
+        expect(there.x).toBeCloseTo(ATLAS_OVERLAP_MM / 2, 2);
+        expect(there.y).toBeCloseTo(40, 2);
+      }
+      const south = page.neighbors.bottom === undefined ? undefined : byId.get(page.neighbors.bottom);
+      if (south !== undefined) {
+        const there = frameView(south.frame).toPaper(view.fromPaper({ x: 20, y: PAGES.heightMm - ATLAS_OVERLAP_MM / 2 }));
+        expect(there.x).toBeCloseTo(20, 2);
+        expect(there.y).toBeCloseTo(ATLAS_OVERLAP_MM / 2, 2);
+      }
+    }
+  };
+
+  it("gives the same pages as atlasPages for a circle", () => {
+    for (const radiusMeters of [1000, 25_000, 30_000]) {
+      const plan: AtlasPlan = { ...PLAN, radiusMeters };
+      const old = atlasPages(plan);
+      const atlas = atlasRegionPages({ ...PLAN, region: { kind: "circle", center: CENTER, radiusMeters } });
+      expect(atlas.middle).toBe(CENTER);
+      expect({ columns: atlas.columns, rows: atlas.rows, pages: atlas.pages }).toEqual({ columns: old.columns, rows: old.rows, pages: old.pages });
+      expect(atlasIndexFrame(atlas, 190, 120)).toEqual(atlasIndexFrame(old, 190, 120));
+    }
+  });
+
+  it("gives one row of pages for a straight corridor along the x axis, with the middle of the grid at the middle of the line", () => {
+    // 60 km at 1:63,360 is 947 mm, and the two sides add 32 mm. Steps of 180 mm need 6 columns. The height of 32 mm needs 1 row.
+    const atlas = atlasRegionPages({ ...PAGES, region: { kind: "corridor", line: [at(-30, 0), at(30, 0)], halfWidthMeters: 1000 } });
+    expect(atlas).toMatchObject({ columns: 6, rows: 1 });
+    expect(atlas.pages.map((page) => page.id)).toEqual(["A1", "B1", "C1", "D1", "E1", "F1"]);
+    expect(atlas.middle.lat).toBeCloseTo(MIDDLE.lat, 9);
+    expect(atlas.middle.lon).toBeCloseTo(MIDDLE.lon, 9);
+  });
+
+  it("puts the middle of the grid at the middle of the box of the region on the plane", () => {
+    const atlas = atlasRegionPages(L_SHAPE);
+    const middle = projection.toPlane(atlas.middle);
+    expect(middle.x).toBeCloseTo(0, 3);
+    expect(middle.y).toBeCloseTo(2500, 3);
+  });
+
+  it("shows each point of a corridor on a page, for a seeded draw of points", () => {
+    allOnPages(atlasRegionPages(BENT), corridorDraw(BENT, "cartography atlas bent corridor", 600));
+    allOnPages(atlasRegionPages(DIAGONAL), corridorDraw(DIAGONAL, "cartography atlas diagonal corridor", 600));
+  });
+
+  it("shows each point of a polygon on a page, for a seeded draw of points", () => {
+    allOnPages(atlasRegionPages(L_SHAPE), polygonDraw(L_RINGS, "cartography atlas polygon", 600));
+    allOnPages(atlasRegionPages(FRAME_SHAPE), polygonDraw(FRAME_RINGS, "cartography atlas polygon with a hole", 600));
+  });
+
+  it("keeps only the pages that touch a corridor, and far fewer pages than the full grid for a thin diagonal", () => {
+    for (const plan of [BENT, DIAGONAL]) {
+      if (plan.region.kind !== "corridor") throw new Error("not a corridor");
+      const atlas = atlasRegionPages(plan);
+      const view = frameView({ ...PAGES, center: atlas.middle });
+      // The points of the line at each 0.5 mm on the paper.
+      const line = plan.region.line.map((point) => view.toPaper(point));
+      const samples: PaperPoint[] = [];
+      for (let i = 1; i < line.length; i += 1) {
+        const a = line[i - 1]!;
+        const b = line[i]!;
+        const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 0.5);
+        for (let s = 0; s <= steps; s += 1) samples.push({ x: a.x + ((b.x - a.x) * s) / steps, y: a.y + ((b.y - a.y) * s) / steps });
+      }
+      const halfWidthMm = plan.region.halfWidthMeters * MM_PER_METER;
+      for (const { id, rect } of pageRects(atlas)) {
+        expect(Math.min(...samples.map((point) => toRect(point, rect))), id).toBeLessThan(halfWidthMm + 0.5);
+      }
+    }
+    const diagonal = atlasRegionPages(DIAGONAL);
+    // 200 km on the diagonal at 1:63,360 is a box of approximately 2263 mm: a grid of 13 by 11 pages.
+    expect(diagonal).toMatchObject({ columns: 13, rows: 11 });
+    expect(diagonal.pages.length).toBeLessThan((diagonal.columns * diagonal.rows) / 3);
+  });
+
+  it("keeps only the pages that touch a polygon, and leaves out a page inside a hole", () => {
+    for (const [plan, rings] of [[L_SHAPE, L_RINGS], [FRAME_SHAPE, FRAME_RINGS]] as const) {
+      const atlas = atlasRegionPages(plan);
+      const view = frameView({ ...PAGES, center: atlas.middle });
+      const paper = rings.map((ring) => ring.map((point) => view.toPaper(point)));
+      const paperRings = paper.map((ring) => ring.map((p) => [p.x, p.y] as const));
+      for (const { id, rect } of pageRects(atlas)) {
+        const corners = [
+          { x: rect.x, y: rect.y },
+          { x: rect.x + rect.w, y: rect.y },
+          { x: rect.x + rect.w, y: rect.y + rect.h },
+          { x: rect.x, y: rect.y + rect.h },
+        ];
+        const cornerIn = [...corners, { x: rect.x + rect.w / 2, y: rect.y + rect.h / 2 }].some((p) => pointInRings(p.x, p.y, paperRings));
+        const vertexIn = paper.flat().some((p) => inRect(p, rect));
+        const sidesCross = paper.some((ring) => ring.some((a, i) => corners.some((c, k) => segmentsCross(a, ring[(i + 1) % ring.length]!, c, corners[(k + 1) % 4]!))));
+        expect(cornerIn || vertexIn || sidesCross, id).toBe(true);
+      }
+    }
+    const frame = atlasRegionPages(FRAME_SHAPE);
+    // 80 km at 1:63,360 is 1263 mm: a grid of 7 by 6 pages. The hole of 50 km contains the page D3 at the middle.
+    expect(frame).toMatchObject({ columns: 7, rows: 6 });
+    expect(frame.pages.map((page) => page.id)).not.toContain("D3");
+    expect(frame.pages.find((page) => page.id === "D2")?.neighbors).not.toHaveProperty("bottom");
+    // The L leaves out the pages at its north-east.
+    const l = atlasRegionPages(L_SHAPE);
+    expect(l.pages.length).toBeLessThan(l.columns * l.rows);
+  });
+
+  it("names the neighbor pages in both directions, and their edges agree to 0.01 mm", () => {
+    for (const plan of [BENT, DIAGONAL, L_SHAPE, FRAME_SHAPE]) neighborsAgree(atlasRegionPages(plan));
+  });
+
+  it("gives an index frame that shows all the kept pages, and an outline with the name of each page", () => {
+    for (const plan of [BENT, DIAGONAL, L_SHAPE, FRAME_SHAPE]) {
+      const atlas = atlasRegionPages(plan);
+      const view = frameView(atlasIndexFrame(atlas, 190, 120));
+      for (const page of atlas.pages) {
+        const pageView = frameView(page.frame);
+        for (const corner of [{ x: 0, y: 0 }, { x: PAGES.widthMm, y: 0 }, { x: PAGES.widthMm, y: PAGES.heightMm }, { x: 0, y: PAGES.heightMm }]) {
+          expect(inside(view.toPaper(pageView.fromPaper(corner)), 190, 120, 0.001), page.id).toBe(true);
+        }
+      }
+      expect(atlasOutlines(atlas, 4).map((outline) => outline.properties?.["id"])).toEqual(atlas.pages.map((page) => page.id));
+    }
+  });
+
+  it("gives the pages of the circle for a line of one point", () => {
+    const point = at(3, -4);
+    const line = atlasRegionPages({ ...PAGES, region: { kind: "corridor", line: [point], halfWidthMeters: 25_000 } });
+    const circle = atlasPages({ ...PAGES, center: point, radiusMeters: 25_000 });
+    expect({ columns: line.columns, rows: line.rows }).toEqual({ columns: circle.columns, rows: circle.rows });
+    expect(line.pages.map((page) => [page.id, page.neighbors])).toEqual(circle.pages.map((page) => [page.id, page.neighbors]));
+    line.pages.forEach((page, i) => {
+      expect(page.frame.center.lat).toBeCloseTo(circle.pages[i]!.frame.center.lat, 9);
+      expect(page.frame.center.lon).toBeCloseTo(circle.pages[i]!.frame.center.lon, 9);
+    });
+  });
+
+  it("refuses a region, an overlap or a frame that is not correct", () => {
+    const code = (plan: AtlasRegionPlan): string | undefined => {
+      try {
+        atlasRegionPages(plan);
+        return undefined;
+      } catch (error) {
+        return error instanceof MapError ? error.code : "other";
+      }
+    };
+    const line = [at(0, 0), at(10, 0)];
+    expect(code({ ...PAGES, region: { kind: "corridor", line: [], halfWidthMeters: 1000 } })).toBe("atlas");
+    for (const halfWidthMeters of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) expect(code({ ...PAGES, region: { kind: "corridor", line, halfWidthMeters } })).toBe("atlas");
+    expect(code({ ...PAGES, region: { kind: "polygon", rings: [] } })).toBe("atlas");
+    expect(code({ ...PAGES, region: { kind: "polygon", rings: [[at(0, 0), at(10, 0)]] } })).toBe("atlas");
+    // A closed ring of three points has only two corners.
+    expect(code({ ...PAGES, region: { kind: "polygon", rings: [[at(0, 0), at(10, 0), at(0, 0)]] } })).toBe("atlas");
+    expect(code({ ...PAGES, region: { kind: "polygon", rings: [L_RINGS[0]!, [at(-5, -5), at(-4, -5)]] } })).toBe("atlas");
+    expect(code({ ...PAGES, region: { kind: "circle", center: MIDDLE, radiusMeters: 0 } })).toBe("atlas");
+    expect(code({ ...PAGES, region: { kind: "square" } as unknown as AtlasRegion })).toBe("atlas");
+    expect(code({ ...BENT, overlapMm: 95 })).toBe("atlas");
+    expect(code({ ...BENT, scale: 0 })).toBe("frame");
+    expect(code({ ...PAGES, region: { kind: "polygon", rings: [[at(0, 0), at(10, 0), at(10, 10)]] } })).toBeUndefined();
   });
 });

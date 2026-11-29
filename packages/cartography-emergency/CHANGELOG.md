@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.10
+
+- It uses cartography 0.1.10. Its API does not change.
+
 ## 0.1.9
 
 An automated dependency update changes the shipped files, so this PATCH ships them.
