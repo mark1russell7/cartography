@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.10
+
+- `atlasRegionPages` gives the pages of an atlas of a region: a circle, a corridor along a line, or a polygon with holes. The atlas keeps only the pages that show a part of the region.
+- The new types `AtlasRegion`, `AtlasCircle`, `AtlasCorridor`, `AtlasPolygon`, `AtlasRegionPlan` and `RegionAtlas` give the region, the plan and the atlas.
+- `atlasOutlines` and `atlasIndexFrame` also take an atlas of a region. `checkFrame` reads only the scale and the size of a frame.
+- `atlasPages` gives the same pages as before.
+- `@mark1russell7/layout-contract` is a dependency. The plane geometry of the pages comes from it.
+
 ## 0.1.9
 
 The release train changes the range of `@mark1russell7/text` to a version outside the old range. The public types do not name @mark1russell7/text.

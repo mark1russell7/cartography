@@ -13,7 +13,7 @@
  * - `style`: a style draws nothing, or a size, a gray level, a dash or the count of decimals is not correct.
  * - `source`: a layer has no source, or its source has no title or no license.
  * - `label`: a label rule, a label font or an edge text is not correct.
- * - `atlas`: the radius or the overlap of an atlas is not correct.
+ * - `atlas`: the region or the overlap of an atlas is not correct.
  */
 export type MapErrorCode = "frame" | "id" | "filter" | "style" | "source" | "label" | "atlas";
 

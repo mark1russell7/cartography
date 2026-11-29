@@ -60,6 +60,7 @@ const svg = renderMap(map);
 | `placeLabels(layers, view, font)` | The places of the labels of the layers, with no overlap, inside the frame. |
 | `labelText(rule, feature)` | The text of the label of a feature, or `undefined`. |
 | `atlasPages(plan)` | The pages of an atlas of a large area at one scale, with the names of their neighbor pages. |
+| `atlasRegionPages(plan)` | The pages of an atlas of a region: a circle, a corridor along a line, or a polygon. |
 | `atlasOutlines(atlas)` | The outline of each page of an atlas as a polygon feature, for an index map. |
 | `atlasIndexFrame(atlas, widthMm, heightMm)` | The frame of an index map that shows all the pages of an atlas. |
 
@@ -190,3 +191,26 @@ const pagesLayer = { id: "pages", features: atlasOutlines(atlas), style: outline
 - Each page has the scale of the plan at its own center. With one azimuthal equidistant projection over 50 km, the edges of neighbor pages agree to 0.01 mm.
 - The field `edges` of a map puts a text at the middle of each edge of the frame, with an arrow. No label covers it.
 - `atlasOutlines` gives each outline with the name of its page in the property `id`. A label rule can show the names on the index map.
+
+### An atlas of a region
+
+`atlasRegionPages` gives the pages of an atlas of a region that is not a circle. The region is data with a kind.
+
+```ts
+// A made-up line of approximately 60 km, and a corridor of 1 km on each side of it.
+const line = [{ lat: 10, lon: 20 }, { lat: 10.2, lon: 20.3 }, { lat: 10.4, lon: 20.35 }];
+const atlas = atlasRegionPages({ projection: azimuthalEquidistant(line[1]), region: { kind: "corridor", line, halfWidthMeters: 1000 }, scale: 63_360, widthMm: 190, heightMm: 230 });
+const index = atlasIndexFrame(atlas, 190, 120);
+```
+
+| Kind | Fields | The pages that the atlas keeps |
+| --- | --- | --- |
+| `circle` | `center`, `radiusMeters` | The same pages as `atlasPages`. |
+| `corridor` | `line`, `halfWidthMeters` | Each page whose rectangle is nearer to the line than the half-width. |
+| `polygon` | `rings` | Each page whose inside has a common point with the inside of the polygon. |
+
+- The grid is on the plane of the projection. Each part of the line and each side of a ring is straight on that plane.
+- For a corridor or a polygon, the middle of the grid is the middle of the box of the region on the plane.
+- A line of one point gives the pages of the circle with that center and the half-width as its radius.
+- The first ring of a polygon is the outer ring, and each next ring is a hole. A page inside a hole is not in the atlas.
+- Only kept pages are neighbors. `atlasOutlines` and `atlasIndexFrame` also take an atlas of a region.
