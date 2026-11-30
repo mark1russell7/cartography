@@ -54,7 +54,7 @@
   "dependencies": {
     "@mark1russell7/geo": "^0.5.11",
     "@mark1russell7/layout-contract": "^0.12.0",
-    "@mark1russell7/text": "^0.0.27"
+    "@mark1russell7/text": "^0.0.28"
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.0.0",
