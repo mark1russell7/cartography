@@ -5,6 +5,7 @@
  */
 
 import { simplifyLines, simplifyRegions, type Feature, type Geometry, type Position, type Region } from "@mark1russell7/geo";
+import { clipPolyline, clipRingToRect, type Point, type Rect, type Ring } from "@mark1russell7/layout-contract";
 import { escapeAttribute, escapeHtml } from "@mark1russell7/text";
 import { MapError } from "./errors.ts";
 import { checkFilter, matchesFilter, type Filter } from "./filter.ts";
@@ -120,57 +121,36 @@ export function checkMap(map: MapDocument): void {
   }
 }
 
-/** The box of the points on the paper that a feature uses. */
-class PaperBox {
-  minX = Number.POSITIVE_INFINITY;
-  minY = Number.POSITIVE_INFINITY;
-  maxX = Number.NEGATIVE_INFINITY;
-  maxY = Number.NEGATIVE_INFINITY;
-
-  add(point: PaperPoint): void {
-    this.minX = Math.min(this.minX, point.x);
-    this.minY = Math.min(this.minY, point.y);
-    this.maxX = Math.max(this.maxX, point.x);
-    this.maxY = Math.max(this.maxY, point.y);
-  }
-
-  /** It tells if the box touches the frame, with a margin in millimetres. */
-  touches(frame: Frame, margin: number): boolean {
-    return this.maxX >= -margin && this.minX <= frame.widthMm + margin && this.maxY >= -margin && this.minY <= frame.heightMm + margin;
-  }
-}
-
 function paperOf(position: Position, view: FrameView): PaperPoint {
   return view.toPaper({ lat: position[1] as number, lon: position[0] as number });
 }
 
-function linePath(positions: readonly Position[], view: FrameView, box: PaperBox, close: boolean, decimals: number): string {
+function linePath(positions: readonly Position[], view: FrameView, close: boolean, decimals: number): string {
   let d = "";
   positions.forEach((position, i) => {
     const point = paperOf(position, view);
-    box.add(point);
     d += `${i === 0 ? "M" : "L"}${rounded(point.x, decimals)} ${rounded(point.y, decimals)}`;
   });
   return close ? `${d}Z` : d;
 }
 
-/** This function gives the path data of a geometry, and adds each of its points to the box. */
-function pathOf(geometry: Geometry, view: FrameView, box: PaperBox, decimals: number): string {
+/** This function gives the path data of a geometry. */
+function pathOf(geometry: Geometry, view: FrameView, decimals: number): string {
   switch (geometry.type) {
     case "Point":
     case "MultiPoint":
       return "";
     case "LineString":
-      return linePath(geometry.coordinates, view, box, false, decimals);
+      return linePath(geometry.coordinates, view, false, decimals);
     case "MultiLineString":
-      return geometry.coordinates.map((line) => linePath(line, view, box, false, decimals)).join("");
+      return geometry.coordinates.map((line) => linePath(line, view, false, decimals)).join("");
     case "Polygon":
     case "MultiPolygon": {
       const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-      return polygons.flatMap((rings) => rings.map((ring) => linePath(ring, view, box, true, decimals))).join("");
+      return polygons.flatMap((rings) => rings.map((ring) => linePath(ring, view, true, decimals))).join("");
     }
     case "GeometryCollection":
-      return geometry.geometries.map((item) => pathOf(item, view, box, decimals)).join("");
+      return geometry.geometries.map((item) => pathOf(item, view, decimals)).join("");
   }
 }
 
@@ -196,10 +176,45 @@ export interface PathOptions {
 export function geometryPath(view: FrameView, geometry: Geometry, options: PathOptions = {}): string {
   const decimals = options.decimals ?? 2;
   if (!(Number.isInteger(decimals) && decimals >= 0 && decimals <= 10)) throw new MapError("style", `The number of decimals ${decimals} is not an integer from 0 to 10`);
-  return pathOf(geometry, view, new PaperBox(), decimals);
+  return pathOf(geometry, view, decimals);
 }
 
-/** This function gives the SVG of one geometry with a style. */
+/**
+ * The space out of the frame in millimetres that the clip of a line or an area keeps. The width of the stroke adds to it.
+ * Thus a cut and the stroke along a cut are out of the frame, and the clip path of the frame hides them.
+ */
+const CLIP_MARGIN_MM = 1;
+
+/** This function gives the rectangle on the paper that clips the lines and the areas of a frame. */
+function clipRect(frame: Frame, strokeMm: number): Rect {
+  const margin = strokeMm + CLIP_MARGIN_MM;
+  return { x: -margin, y: -margin, w: frame.widthMm + 2 * margin, h: frame.heightMm + 2 * margin };
+}
+
+/** This function gives the path data of points on the paper. */
+function pointsPath(points: readonly Point[], close: boolean): string {
+  let d = "";
+  points.forEach((point, i) => {
+    d += `${i === 0 ? "M" : "L"}${rounded(point.x, 2)} ${rounded(point.y, 2)}`;
+  });
+  return close ? `${d}Z` : d;
+}
+
+/** This function gives the corners of a ring on the paper. */
+function paperRing(ring: readonly Position[], view: FrameView): Ring {
+  return ring.map((position) => {
+    const point = paperOf(position, view);
+    return [point.x, point.y] as const;
+  });
+}
+
+/**
+ * This function gives the SVG of one geometry with a style.
+ *
+ * - The frame clips each line and each area: a part out of the frame is not in the SVG. Thus a long route gives
+ *   only its part on each page of an atlas.
+ * - An area is one path when it has no hatch. With a hatch, the gray fill is a path below the path of the hatch.
+ */
 function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: string | undefined): string {
   const frame = view.frame;
   switch (geometry.type) {
@@ -216,21 +231,30 @@ function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: s
     case "LineString":
     case "MultiLineString": {
       if (style.stroke === undefined) return "";
-      const box = new PaperBox();
-      const d = pathOf(geometry, view, box, 2);
-      if (!box.touches(frame, style.stroke.widthMm)) return "";
+      const rect = clipRect(frame, style.stroke.widthMm);
+      const lines = geometry.type === "LineString" ? [geometry.coordinates] : geometry.coordinates;
+      const d = lines
+        .flatMap((line) => clipPolyline(line.map((position) => paperOf(position, view)), rect))
+        .map((part) => pointsPath(part, false))
+        .join("");
+      if (d === "") return "";
       return `<path d="${d}" fill="none" ${strokeAttributes(style.stroke)}/>`;
     }
     case "Polygon":
     case "MultiPolygon": {
-      const box = new PaperBox();
-      const d = pathOf(geometry, view, box, 2);
-      if (!box.touches(frame, style.stroke?.widthMm ?? 0)) return "";
+      const rect = clipRect(frame, style.stroke?.widthMm ?? 0);
+      const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+      const d = polygons
+        .flatMap((rings) => rings.map((ring) => clipRingToRect(paperRing(ring, view), rect)))
+        .filter((ring) => ring.length >= 3)
+        .map((ring) => pointsPath(ring.map(([x, y]) => ({ x, y })), true))
+        .join("");
+      if (d === "") return "";
       const stroke = style.stroke === undefined ? `stroke="none"` : strokeAttributes(style.stroke);
-      let svg = "";
-      if (style.fill?.gray !== undefined) svg += `<path d="${d}" fill="${grayColor(style.fill.gray)}" fill-rule="evenodd" stroke="none"/>`;
-      svg += `<path d="${d}" fill="${fill ?? "none"}" fill-rule="evenodd" ${stroke}/>`;
-      return svg;
+      const gray = style.fill?.gray === undefined ? undefined : grayColor(style.fill.gray);
+      if (fill === undefined) return `<path d="${d}" fill="${gray ?? "none"}" fill-rule="evenodd" ${stroke}/>`;
+      const below = gray === undefined ? "" : `<path d="${d}" fill="${gray}" fill-rule="evenodd" stroke="none"/>`;
+      return `${below}<path d="${d}" fill="${fill}" fill-rule="evenodd" ${stroke}/>`;
     }
     case "GeometryCollection":
       return geometry.geometries.map((item) => drawGeometry(item, style, view, fill)).join("");
