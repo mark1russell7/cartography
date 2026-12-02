@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MapError } from "./errors.ts";
 import { frameView, type FrameView } from "./frame.ts";
 import { attributionLines, checkMap, fitFrame, frameAttribution, geometryPath, mapMargins, renderMap, type Layer, type MapDocument, type Source } from "./render.ts";
+import { grayColor } from "./style.ts";
 
 // A made-up town at a made-up center. It is not the place of a person.
 const CENTER: LatLon = { lat: 45, lon: 10 };
@@ -86,11 +87,65 @@ describe("renderMap", () => {
   it("applies the filter of a layer", () => {
     const roads = group(svg, "test-map-roads");
     expect(roads.match(/<path /g)).toHaveLength(1);
-    // The main road goes from west to east, so its two points have almost the same y. Its ends are off the frame.
+    // The main road goes from west to east, so its two points have almost the same y. The clip cuts its ends out of the frame.
     const [, x1, y1, x2, y2] = /M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)/.exec(roads)!.map(Number);
     expect(y1).toBeCloseTo(y2!, 1);
     expect(x1).toBeLessThan(0);
     expect(x2).toBeGreaterThan(180);
+  });
+
+  it("clips a long line to the frame, and gives one part for each pass across the frame", () => {
+    // A line of 241 points from 30 km west to 30 km east, then back 20 km to the north: the frame is 4.3 km wide.
+    const west = Array.from({ length: 241 }, (_, i) => at(-30 + i * 0.25, 0));
+    const back = Array.from({ length: 241 }, (_, i) => at(30 - i * 0.25, 1));
+    const long: Layer = { id: "long", features: [feature({ type: "MultiLineString", coordinates: [west, back] })], style: { stroke: { widthMm: 0.5 } }, source: TEST_SOURCE };
+    const path = group(renderMap(map([long])), "test-map-long");
+    expect(path.match(/M/g)).toHaveLength(2);
+    const values = [...path.matchAll(/(-?[d.]+) (-?[d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])] as const);
+    expect(values.length).toBeLessThan(60);
+    for (const [x, y] of values) {
+      expect(x).toBeGreaterThanOrEqual(-1.5);
+      expect(x).toBeLessThanOrEqual(181.5);
+      expect(y).toBeGreaterThanOrEqual(-1.5);
+      expect(y).toBeLessThanOrEqual(241.5);
+    }
+  });
+
+  it("puts the lines of a layer in one path with the option merge, and keeps the same path data", () => {
+    const roads: Layer = { id: "roads", features: [mainRoad, track, park, wells], style: { stroke: { widthMm: 0.6, dashMm: [2, 1] }, point: { symbol: "circle", sizeMm: 2 } }, source: TEST_SOURCE };
+    const split = group(renderMap(map([roads]), { paths: { relative: true, decimals: 1 } }), "test-map-roads");
+    const merged = group(renderMap(map([roads]), { paths: { relative: true, decimals: 1, merge: true } }), "test-map-roads");
+    // A line has fill="none" and then its stroke. The area with no fill has fill="none" and then fill-rule.
+    const lines = (body: string): string[] => [...body.matchAll(/<path d="([^"]*)" fill="none" stroke=/g)].map((match) => match[1]!);
+    expect(lines(split)).toHaveLength(2);
+    expect(lines(merged)).toEqual([lines(split).join("")]);
+    // The area and the point stay as they are, above the one path of the lines.
+    const rest = (body: string): string => body.replace(/<path d="[^"]*" fill="none" stroke=[^>]*\/>/g, "");
+    expect(rest(merged)).toBe(rest(split));
+    expect(merged.length).toBeLessThan(split.length);
+  });
+
+  it("does not change a layer with no stroke or with no line, with the option merge", () => {
+    const parks = LAYERS[0]!;
+    const wellsLayer = LAYERS[2]!;
+    for (const layer of [parks, wellsLayer]) {
+      expect(renderMap(map([layer]), { paths: { merge: true } })).toBe(renderMap(map([layer])));
+    }
+  });
+
+  it("clips an area to the frame, and gives one path for an area with no hatch", () => {
+    const big = feature({ type: "Polygon", coordinates: [[at(-20, -20), at(20, -20), at(20, 20), at(-20, 20), at(-20, -20)]] });
+    const water: Layer = { id: "water", features: [big, farPark], style: { fill: { gray: 0.7 }, stroke: { widthMm: 0.3 } }, source: TEST_SOURCE };
+    const paths = group(renderMap(map([water])), "test-map-water");
+    expect(paths.match(/<path /g)).toHaveLength(1);
+    expect(paths).toContain(`fill="${grayColor(0.7)}"`);
+    expect(paths).toContain("stroke-width=");
+    const values = [...paths.matchAll(/[ML](-?[d.]+) (-?[d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])] as const);
+    expect(values.length).toBeLessThanOrEqual(6);
+    for (const [x, y] of values) {
+      expect(Math.min(Math.abs(x + 1.3), Math.abs(x - 181.3))).toBeLessThan(1e-9);
+      expect(Math.min(Math.abs(y + 1.3), Math.abs(y - 241.3))).toBeLessThan(1e-9);
+    }
   });
 
   it("puts the scale bars, the legend, the north arrow and the attribution below the map", () => {
@@ -365,7 +420,68 @@ describe("geometryPath", () => {
   it("refuses a number of decimals that is not an integer from 0 to 10", () => {
     for (const decimals of [-1, 1.5, 11, Number.NaN]) {
       expect(() => geometryPath(PLAIN, square, { decimals }), String(decimals)).toThrow(expect.objectContaining({ code: "style" }));
+      expect(() => geometryPath(PLAIN, square, { decimals, relative: true }), String(decimals)).toThrow(expect.objectContaining({ code: "style" }));
     }
+  });
+
+  it("gives the short relative form of a known polygon and a known line", () => {
+    expect(geometryPath(PLAIN, square, { relative: true })).toBe("M10 20l20 0 0 20-20 0z");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[0.3, -0.25], [0.1, 0.05]] }, { relative: true })).toBe("M.3-.25l-.2 .3");
+    expect(geometryPath(PLAIN, { type: "MultiLineString", coordinates: [[[1, 2], [3, 4]], [[5, 6], [7, 8]]] }, { relative: true })).toBe("M1 2l2 2M5 6l2 2");
+  });
+
+  it("leaves out a step of zero after the rounding, and keeps a point alone as its move", () => {
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1, 1], [1.001, 1], [2, 1]] }, { relative: true })).toBe("M1 1l1 0");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1, 1], [1.004, 1.004]] }, { relative: true })).toBe("M1 1");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1.04, 1], [2.06, 1]] }, { relative: true, decimals: 1 })).toBe("M1 1l1.1 0");
+  });
+
+  it("draws the same points in the relative form as in the absolute form, for seeded lines and rings", () => {
+    const next = mulberry32(seedOf("cartography/relative-path"));
+    // The points of a path data, in units of the last decimal: a list of points for each move.
+    const absolute = (d: string, factor: number): number[][][] =>
+      d.split("M").filter((part) => part !== "").map((part) => {
+        const values = part.replace(/[LZ]/g, " ").trim().split(/\s+/).map((value) => Math.round(Number(value) * factor));
+        return Array.from({ length: values.length / 2 }, (_, i) => [values[2 * i]!, values[2 * i + 1]!]);
+      });
+    const relative = (d: string, factor: number): number[][][] =>
+      d.split("M").filter((part) => part !== "").map((part) => {
+        const values = (part.replace(/z$/, "").match(/-?(?:\d+\.?\d*|\.\d+)/g) ?? []).map((value) => Math.round(Number(value) * factor));
+        const points = [[values[0]!, values[1]!]];
+        for (let i = 2; i < values.length; i += 2) points.push([points.at(-1)![0]! + values[i]!, points.at(-1)![1]! + values[i + 1]!]);
+        return points;
+      });
+    const distinct = (points: number[][], close: boolean): number[][] => {
+      const kept = points.filter((point, i) => i === 0 || point[0] !== points[i - 1]![0] || point[1] !== points[i - 1]![1]);
+      return close && kept.length > 1 && kept.at(-1)![0] === kept[0]![0] && kept.at(-1)![1] === kept[0]![1] ? kept.slice(0, -1) : kept;
+    };
+    let shortTotal = 0;
+    let longTotal = 0;
+    for (let round = 0; round < 200; round++) {
+      const decimals = Math.floor(next() * 4);
+      const factor = 10 ** decimals;
+      const count = 2 + Math.floor(next() * 12);
+      const points: Position[] = [];
+      for (let i = 0; i < count; i++) points.push(next() < 0.2 && i > 0 ? [...points[i - 1]!] : [next() * 400 - 200, next() * 400 - 200]);
+      const close = next() < 0.5;
+      const geometry: Geometry = close ? { type: "Polygon", coordinates: [[...points, points[0]!]] } : { type: "LineString", coordinates: points };
+      const short = geometryPath(PLAIN, geometry, { decimals, relative: true });
+      const long = geometryPath(PLAIN, geometry, { decimals });
+      expect(relative(short, factor), `round ${round}`).toEqual(absolute(long, factor).map((part) => distinct(part, close)));
+      shortTotal += short.length;
+      longTotal += long.length;
+    }
+    // A step can have more digits than its point (1 to -199 is a step of -200), so only the sum is shorter.
+    expect(shortTotal).toBeLessThan(longTotal);
+  });
+
+  it("draws the lines and the areas of renderMap in the form of its option paths", () => {
+    const document = map(LAYERS);
+    const d = geometryPath(frameView(document.frame), park.geometry as Geometry, { relative: true, decimals: 1 });
+    const svg = renderMap(document, { paths: { relative: true, decimals: 1 } });
+    expect(svg).toContain(`d="${d}"`);
+    expect(svg.length).toBeLessThan(renderMap(document).length);
+    expect(() => renderMap(document, { paths: { decimals: 11 } })).toThrow(expect.objectContaining({ code: "style" }));
   });
 
   it("gives the path data that renderMap draws for an area", () => {

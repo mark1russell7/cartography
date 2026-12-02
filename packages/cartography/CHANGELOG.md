@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.2.4
+
+### Patch Changes
+
+- 7df80c6: The path option `merge` puts the lines of each layer in one path. The drawing is the same, and each feature does not repeat the style text. The areas and the points do not change.
+
+## 0.2.3
+
+### Patch Changes
+
+- 59a24d1: The option `paths` of `renderMap` and the option `relative` of `geometryPath` give the short relative form of the path data. Each point after the first is a step from the point before it, after the rounding, so the drawing is the same. A step of zero is not in the data. The default form does not change.
+
+## 0.2.2
+
+### Patch Changes
+
+- e09a8f4: `renderMap` clips each line and each area to the frame, so a part out of the frame is not in the SVG. A long route on a page of an atlas gives only its part on the page. An area with no hatch is one path, not two. The drawing does not change.
+- 74f50e1: An automated dependency update changes the shipped files, so this PATCH ships them.
+- cdb9d9f: The release train: the ranges of @mark1russell7/text change to a version outside the old range.
+
 ## 0.2.1
 
 The release train changes the range of `@mark1russell7/text` to a version outside the old range. The public types do not name @mark1russell7/text.
