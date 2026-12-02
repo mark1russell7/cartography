@@ -398,7 +398,68 @@ describe("geometryPath", () => {
   it("refuses a number of decimals that is not an integer from 0 to 10", () => {
     for (const decimals of [-1, 1.5, 11, Number.NaN]) {
       expect(() => geometryPath(PLAIN, square, { decimals }), String(decimals)).toThrow(expect.objectContaining({ code: "style" }));
+      expect(() => geometryPath(PLAIN, square, { decimals, relative: true }), String(decimals)).toThrow(expect.objectContaining({ code: "style" }));
     }
+  });
+
+  it("gives the short relative form of a known polygon and a known line", () => {
+    expect(geometryPath(PLAIN, square, { relative: true })).toBe("M10 20l20 0 0 20-20 0z");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[0.3, -0.25], [0.1, 0.05]] }, { relative: true })).toBe("M.3-.25l-.2 .3");
+    expect(geometryPath(PLAIN, { type: "MultiLineString", coordinates: [[[1, 2], [3, 4]], [[5, 6], [7, 8]]] }, { relative: true })).toBe("M1 2l2 2M5 6l2 2");
+  });
+
+  it("leaves out a step of zero after the rounding, and keeps a point alone as its move", () => {
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1, 1], [1.001, 1], [2, 1]] }, { relative: true })).toBe("M1 1l1 0");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1, 1], [1.004, 1.004]] }, { relative: true })).toBe("M1 1");
+    expect(geometryPath(PLAIN, { type: "LineString", coordinates: [[1.04, 1], [2.06, 1]] }, { relative: true, decimals: 1 })).toBe("M1 1l1.1 0");
+  });
+
+  it("draws the same points in the relative form as in the absolute form, for seeded lines and rings", () => {
+    const next = mulberry32(seedOf("cartography/relative-path"));
+    // The points of a path data, in units of the last decimal: a list of points for each move.
+    const absolute = (d: string, factor: number): number[][][] =>
+      d.split("M").filter((part) => part !== "").map((part) => {
+        const values = part.replace(/[LZ]/g, " ").trim().split(/\s+/).map((value) => Math.round(Number(value) * factor));
+        return Array.from({ length: values.length / 2 }, (_, i) => [values[2 * i]!, values[2 * i + 1]!]);
+      });
+    const relative = (d: string, factor: number): number[][][] =>
+      d.split("M").filter((part) => part !== "").map((part) => {
+        const values = (part.replace(/z$/, "").match(/-?(?:\d+\.?\d*|\.\d+)/g) ?? []).map((value) => Math.round(Number(value) * factor));
+        const points = [[values[0]!, values[1]!]];
+        for (let i = 2; i < values.length; i += 2) points.push([points.at(-1)![0]! + values[i]!, points.at(-1)![1]! + values[i + 1]!]);
+        return points;
+      });
+    const distinct = (points: number[][], close: boolean): number[][] => {
+      const kept = points.filter((point, i) => i === 0 || point[0] !== points[i - 1]![0] || point[1] !== points[i - 1]![1]);
+      return close && kept.length > 1 && kept.at(-1)![0] === kept[0]![0] && kept.at(-1)![1] === kept[0]![1] ? kept.slice(0, -1) : kept;
+    };
+    let shortTotal = 0;
+    let longTotal = 0;
+    for (let round = 0; round < 200; round++) {
+      const decimals = Math.floor(next() * 4);
+      const factor = 10 ** decimals;
+      const count = 2 + Math.floor(next() * 12);
+      const points: Position[] = [];
+      for (let i = 0; i < count; i++) points.push(next() < 0.2 && i > 0 ? [...points[i - 1]!] : [next() * 400 - 200, next() * 400 - 200]);
+      const close = next() < 0.5;
+      const geometry: Geometry = close ? { type: "Polygon", coordinates: [[...points, points[0]!]] } : { type: "LineString", coordinates: points };
+      const short = geometryPath(PLAIN, geometry, { decimals, relative: true });
+      const long = geometryPath(PLAIN, geometry, { decimals });
+      expect(relative(short, factor), `round ${round}`).toEqual(absolute(long, factor).map((part) => distinct(part, close)));
+      shortTotal += short.length;
+      longTotal += long.length;
+    }
+    // A step can have more digits than its point (1 to -199 is a step of -200), so only the sum is shorter.
+    expect(shortTotal).toBeLessThan(longTotal);
+  });
+
+  it("draws the lines and the areas of renderMap in the form of its option paths", () => {
+    const document = map(LAYERS);
+    const d = geometryPath(frameView(document.frame), park.geometry as Geometry, { relative: true, decimals: 1 });
+    const svg = renderMap(document, { paths: { relative: true, decimals: 1 } });
+    expect(svg).toContain(`d="${d}"`);
+    expect(svg.length).toBeLessThan(renderMap(document).length);
+    expect(() => renderMap(document, { paths: { decimals: 11 } })).toThrow(expect.objectContaining({ code: "style" }));
   });
 
   it("gives the path data that renderMap draws for an area", () => {

@@ -368,6 +368,7 @@ interface PaperPoint {
 ### dist/index.d.ts#PathOptions
 interface PathOptions {
   readonly decimals?: number;
+  readonly relative?: boolean;
 }
 
 ### dist/index.d.ts#PlacedLabel
@@ -403,6 +404,7 @@ interface RegionAtlas {
 ### dist/index.d.ts#RenderOptions
 interface RenderOptions {
   readonly labelFont?: LabelFont;
+  readonly paths?: PathOptions;
 }
 
 ### dist/index.d.ts#SCALE_BAR_ROW_MM
