@@ -369,6 +369,7 @@ interface PaperPoint {
 interface PathOptions {
   readonly decimals?: number;
   readonly relative?: boolean;
+  readonly merge?: boolean;
 }
 
 ### dist/index.d.ts#PlacedLabel
