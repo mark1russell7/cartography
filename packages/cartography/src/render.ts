@@ -5,7 +5,7 @@
  */
 
 import { simplifyLines, simplifyRegions, type Feature, type Geometry, type Position, type Region } from "@mark1russell7/geo";
-import { clipPolyline, clipRingToRect, type Point, type Rect, type Ring } from "@mark1russell7/layout-contract";
+import { clipPolyline, clipRingToRect, type Rect, type Ring } from "@mark1russell7/layout-contract";
 import { escapeAttribute, escapeHtml } from "@mark1russell7/text";
 import { MapError } from "./errors.ts";
 import { checkFilter, matchesFilter, type Filter } from "./filter.ts";
@@ -125,39 +125,97 @@ function paperOf(position: Position, view: FrameView): PaperPoint {
   return view.toPaper({ lat: position[1] as number, lon: position[0] as number });
 }
 
-function linePath(positions: readonly Position[], view: FrameView, close: boolean, decimals: number): string {
-  let d = "";
-  positions.forEach((position, i) => {
-    const point = paperOf(position, view);
-    d += `${i === 0 ? "M" : "L"}${rounded(point.x, decimals)} ${rounded(point.y, decimals)}`;
-  });
-  return close ? `${d}Z` : d;
+/**
+ * The form of the path data of the lines and the areas. `geometryPath` and the option `paths` of `renderMap` use it.
+ * The default form is absolute, with 2 decimals.
+ */
+export interface PathOptions {
+  /** The number of decimals of each millimetre value: an integer from 0 to 10. The default is 2. */
+  readonly decimals?: number;
+  /**
+   * True gives the short relative form. The default is false. Each point after the first is a step from the point
+   * before it, after the rounding, so the rounding errors do not add up. The drawing is the same as the absolute form.
+   */
+  readonly relative?: boolean;
+}
+
+/** The checked form of the path data. */
+interface PathForm {
+  readonly decimals: number;
+  readonly relative: boolean;
+}
+
+/** This function checks the options of the path data and gives their form with the defaults. */
+function pathForm(options: PathOptions = {}): PathForm {
+  const decimals = options.decimals ?? 2;
+  if (!(Number.isInteger(decimals) && decimals >= 0 && decimals <= 10)) throw new MapError("style", `The number of decimals ${decimals} is not an integer from 0 to 10`);
+  return { decimals, relative: options.relative ?? false };
+}
+
+/** This function gives a count of units of `10 ** -decimals` mm as a short number: `0.3` is `.3` and `-0.3` is `-.3`. */
+function shortNumber(units: number, decimals: number): string {
+  return String(units / 10 ** decimals + 0).replace(/^(-?)0\./, "$1.");
+}
+
+/** This function gives two short numbers with the separator that SVG needs: no space before a minus sign. */
+function shortPair(x: number, y: number, decimals: number): string {
+  const second = shortNumber(y, decimals);
+  return `${shortNumber(x, decimals)}${second.startsWith("-") ? "" : " "}${second}`;
+}
+
+/**
+ * This function gives the path data of points on the paper.
+ *
+ * - The absolute form is `M` and the first point, `L` and each next point, and `Z` for a ring: `M10 20L30 20L30 40Z`.
+ * - The relative form is `M` and the first point, `l` and the steps to the next points, and `z` for a ring:
+ *   `M10 20l20 0 0 20z`. A step of zero is not in the data. The step back to the first point of a ring is not in it.
+ */
+function pointsPath(points: readonly PaperPoint[], close: boolean, form: PathForm): string {
+  if (!form.relative) {
+    let d = "";
+    points.forEach((point, i) => {
+      d += `${i === 0 ? "M" : "L"}${rounded(point.x, form.decimals)} ${rounded(point.y, form.decimals)}`;
+    });
+    return close ? `${d}Z` : d;
+  }
+  const factor = 10 ** form.decimals;
+  const units = points.map((point) => [Math.round(point.x * factor), Math.round(point.y * factor)] as const);
+  if (units.length === 0) return "";
+  const [x0, y0] = units[0]!;
+  let d = `M${shortPair(x0, y0, form.decimals)}`;
+  let [px, py] = [x0, y0];
+  let steps = 0;
+  const last = close && units.length > 1 && units.at(-1)![0] === x0 && units.at(-1)![1] === y0 ? units.length - 1 : units.length;
+  for (let i = 1; i < last; i++) {
+    const [x, y] = units[i]!;
+    if (x === px && y === py) continue;
+    const pair = shortPair(x - px, y - py, form.decimals);
+    d += steps === 0 ? `l${pair}` : `${pair.startsWith("-") ? "" : " "}${pair}`;
+    steps += 1;
+    [px, py] = [x, y];
+  }
+  return close ? `${d}z` : d;
 }
 
 /** This function gives the path data of a geometry. */
-function pathOf(geometry: Geometry, view: FrameView, decimals: number): string {
+function pathOf(geometry: Geometry, view: FrameView, form: PathForm): string {
+  const line = (positions: readonly Position[], close: boolean): string => pointsPath(positions.map((position) => paperOf(position, view)), close, form);
   switch (geometry.type) {
     case "Point":
     case "MultiPoint":
       return "";
     case "LineString":
-      return linePath(geometry.coordinates, view, false, decimals);
+      return line(geometry.coordinates, false);
     case "MultiLineString":
-      return geometry.coordinates.map((line) => linePath(line, view, false, decimals)).join("");
+      return geometry.coordinates.map((item) => line(item, false)).join("");
     case "Polygon":
     case "MultiPolygon": {
       const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
-      return polygons.flatMap((rings) => rings.map((ring) => linePath(ring, view, true, decimals))).join("");
+      return polygons.flatMap((rings) => rings.map((ring) => line(ring, true))).join("");
     }
     case "GeometryCollection":
-      return geometry.geometries.map((item) => pathOf(item, view, decimals)).join("");
+      return geometry.geometries.map((item) => pathOf(item, view, form)).join("");
   }
-}
-
-/** The options of `geometryPath`. */
-export interface PathOptions {
-  /** The number of decimals of each millimetre value: an integer from 0 to 10. The default is 2, as in `renderMap`. */
-  readonly decimals?: number;
 }
 
 /**
@@ -166,6 +224,7 @@ export interface PathOptions {
  *
  * - Each ring of a polygon is `M` and its first point, `L` and each next point, and `Z`: `M10 20L30 20L30 40Z`.
  * - A line is the same with no `Z`.
+ * - With the option `relative`, the data has the short relative form: `M10 20l20 0 0 20z`.
  * - A polygon with holes and a multi-polygon give one path data. Use `fill-rule="evenodd"` to fill it.
  * - A point gives no path data. A geometry collection gives the path data of each of its geometries.
  * - The function does not clip. A point out of the frame gives values out of the frame.
@@ -174,9 +233,7 @@ export interface PathOptions {
  * @throws GeoError - A position is not correct for the projection.
  */
 export function geometryPath(view: FrameView, geometry: Geometry, options: PathOptions = {}): string {
-  const decimals = options.decimals ?? 2;
-  if (!(Number.isInteger(decimals) && decimals >= 0 && decimals <= 10)) throw new MapError("style", `The number of decimals ${decimals} is not an integer from 0 to 10`);
-  return pathOf(geometry, view, decimals);
+  return pathOf(geometry, view, pathForm(options));
 }
 
 /**
@@ -189,15 +246,6 @@ const CLIP_MARGIN_MM = 1;
 function clipRect(frame: Frame, strokeMm: number): Rect {
   const margin = strokeMm + CLIP_MARGIN_MM;
   return { x: -margin, y: -margin, w: frame.widthMm + 2 * margin, h: frame.heightMm + 2 * margin };
-}
-
-/** This function gives the path data of points on the paper. */
-function pointsPath(points: readonly Point[], close: boolean): string {
-  let d = "";
-  points.forEach((point, i) => {
-    d += `${i === 0 ? "M" : "L"}${rounded(point.x, 2)} ${rounded(point.y, 2)}`;
-  });
-  return close ? `${d}Z` : d;
 }
 
 /** This function gives the corners of a ring on the paper. */
@@ -215,7 +263,7 @@ function paperRing(ring: readonly Position[], view: FrameView): Ring {
  *   only its part on each page of an atlas.
  * - An area is one path when it has no hatch. With a hatch, the gray fill is a path below the path of the hatch.
  */
-function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: string | undefined): string {
+function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: string | undefined, form: PathForm): string {
   const frame = view.frame;
   switch (geometry.type) {
     case "Point":
@@ -235,7 +283,7 @@ function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: s
       const lines = geometry.type === "LineString" ? [geometry.coordinates] : geometry.coordinates;
       const d = lines
         .flatMap((line) => clipPolyline(line.map((position) => paperOf(position, view)), rect))
-        .map((part) => pointsPath(part, false))
+        .map((part) => pointsPath(part, false, form))
         .join("");
       if (d === "") return "";
       return `<path d="${d}" fill="none" ${strokeAttributes(style.stroke)}/>`;
@@ -247,7 +295,7 @@ function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: s
       const d = polygons
         .flatMap((rings) => rings.map((ring) => clipRingToRect(paperRing(ring, view), rect)))
         .filter((ring) => ring.length >= 3)
-        .map((ring) => pointsPath(ring.map(([x, y]) => ({ x, y })), true))
+        .map((ring) => pointsPath(ring.map(([x, y]) => ({ x, y })), true, form))
         .join("");
       if (d === "") return "";
       const stroke = style.stroke === undefined ? `stroke="none"` : strokeAttributes(style.stroke);
@@ -257,7 +305,7 @@ function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: s
       return `${below}<path d="${d}" fill="${fill}" fill-rule="evenodd" ${stroke}/>`;
     }
     case "GeometryCollection":
-      return geometry.geometries.map((item) => drawGeometry(item, style, view, fill)).join("");
+      return geometry.geometries.map((item) => drawGeometry(item, style, view, fill, form)).join("");
   }
 }
 
@@ -305,6 +353,8 @@ function featuresOf(layer: Layer, frame: Frame): Feature[] {
 export interface RenderOptions {
   /** The font of the labels. A map with a label rule needs it. */
   readonly labelFont?: LabelFont;
+  /** The form of the path data of the lines and the areas. The default is absolute, with 2 decimals. `mapLabels` and `mapMargins` do not use it. */
+  readonly paths?: PathOptions;
 }
 
 /** The middle of the north arrow, from the top right corner of the frame, and the half size of its box, in millimetres. */
@@ -564,6 +614,7 @@ export function frameAttribution(frame: Frame, sources: readonly Source[], optio
  */
 export function renderMap(map: MapDocument, options: RenderOptions = {}): string {
   checkMap(map);
+  const form = pathForm(options.paths);
   const font = labelFontOf(map, options);
   const view = frameView(map.frame);
   const { widthMm: w, heightMm: h } = map.frame;
@@ -578,7 +629,7 @@ export function renderMap(map: MapDocument, options: RenderOptions = {}): string
   const features = map.layers.map((layer) => featuresOf(layer, map.frame));
   const layers = map.layers.map((layer, i) => {
     const body = features[i]!
-      .map((feature) => drawGeometry(feature.geometry as Geometry, layer.style, view, fills[i]))
+      .map((feature) => drawGeometry(feature.geometry as Geometry, layer.style, view, fills[i], form))
       .join("");
     return `<g id="${map.id}-${layer.id}">${body}</g>`;
   });
