@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.13
+
+### Patch Changes
+
+- Updated dependencies [e09a8f4]
+- Updated dependencies [74f50e1]
+- Updated dependencies [cdb9d9f]
+  - @mark1russell7/cartography@0.2.2
+
 ## 0.1.12
 
 An automated dependency update changes the shipped files, so this PATCH ships them.
