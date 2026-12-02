@@ -137,19 +137,25 @@ export interface PathOptions {
    * before it, after the rounding, so the rounding errors do not add up. The drawing is the same as the absolute form.
    */
   readonly relative?: boolean;
+  /**
+   * True puts the lines of each layer in one path, because the lines of a layer have one style. The default is false.
+   * The drawing is the same, and each feature does not repeat the style text. The areas and the points do not change.
+   */
+  readonly merge?: boolean;
 }
 
 /** The checked form of the path data. */
 interface PathForm {
   readonly decimals: number;
   readonly relative: boolean;
+  readonly merge: boolean;
 }
 
 /** This function checks the options of the path data and gives their form with the defaults. */
 function pathForm(options: PathOptions = {}): PathForm {
   const decimals = options.decimals ?? 2;
   if (!(Number.isInteger(decimals) && decimals >= 0 && decimals <= 10)) throw new MapError("style", `The number of decimals ${decimals} is not an integer from 0 to 10`);
-  return { decimals, relative: options.relative ?? false };
+  return { decimals, relative: options.relative ?? false, merge: options.merge ?? false };
 }
 
 /** This function gives a count of units of `10 ** -decimals` mm as a short number: `0.3` is `.3` and `-0.3` is `-.3`. */
@@ -256,6 +262,33 @@ function paperRing(ring: readonly Position[], view: FrameView): Ring {
   });
 }
 
+/** This function gives the path data of a line or of a set of lines, after the frame clips them. */
+function lineData(geometry: Extract<Geometry, { type: "LineString" | "MultiLineString" }>, stroke: NonNullable<Style["stroke"]>, view: FrameView, form: PathForm): string {
+  const rect = clipRect(view.frame, stroke.widthMm);
+  const lines = geometry.type === "LineString" ? [geometry.coordinates] : geometry.coordinates;
+  return lines
+    .flatMap((line) => clipPolyline(line.map((position) => paperOf(position, view)), rect))
+    .map((part) => pointsPath(part, false, form))
+    .join("");
+}
+
+/**
+ * This function gives the SVG of the features of a layer. With the option `merge`, the lines of the layer are one path
+ * below the other features of the layer. Without it, each feature is in the sequence of the layer.
+ */
+function drawLayer(features: readonly Feature[], style: Style, view: FrameView, fill: string | undefined, form: PathForm): string {
+  if (!form.merge || style.stroke === undefined) return features.map((feature) => drawGeometry(feature.geometry as Geometry, style, view, fill, form)).join("");
+  const stroke = style.stroke;
+  let d = "";
+  let rest = "";
+  for (const feature of features) {
+    const geometry = feature.geometry as Geometry;
+    if (geometry.type === "LineString" || geometry.type === "MultiLineString") d += lineData(geometry, stroke, view, form);
+    else rest += drawGeometry(geometry, style, view, fill, form);
+  }
+  return `${d === "" ? "" : `<path d="${d}" fill="none" ${strokeAttributes(stroke)}/>`}${rest}`;
+}
+
 /**
  * This function gives the SVG of one geometry with a style.
  *
@@ -279,12 +312,7 @@ function drawGeometry(geometry: Geometry, style: Style, view: FrameView, fill: s
     case "LineString":
     case "MultiLineString": {
       if (style.stroke === undefined) return "";
-      const rect = clipRect(frame, style.stroke.widthMm);
-      const lines = geometry.type === "LineString" ? [geometry.coordinates] : geometry.coordinates;
-      const d = lines
-        .flatMap((line) => clipPolyline(line.map((position) => paperOf(position, view)), rect))
-        .map((part) => pointsPath(part, false, form))
-        .join("");
+      const d = lineData(geometry, style.stroke, view, form);
       if (d === "") return "";
       return `<path d="${d}" fill="none" ${strokeAttributes(style.stroke)}/>`;
     }
@@ -628,9 +656,7 @@ export function renderMap(map: MapDocument, options: RenderOptions = {}): string
   });
   const features = map.layers.map((layer) => featuresOf(layer, map.frame));
   const layers = map.layers.map((layer, i) => {
-    const body = features[i]!
-      .map((feature) => drawGeometry(feature.geometry as Geometry, layer.style, view, fills[i], form))
-      .join("");
+    const body = drawLayer(features[i]!, layer.style, view, fills[i], form);
     return `<g id="${map.id}-${layer.id}">${body}</g>`;
   });
   const labels = font === undefined ? "" : labelsSvg(placementOf(map, features, view, font), font);

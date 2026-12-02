@@ -111,6 +111,28 @@ describe("renderMap", () => {
     }
   });
 
+  it("puts the lines of a layer in one path with the option merge, and keeps the same path data", () => {
+    const roads: Layer = { id: "roads", features: [mainRoad, track, park, wells], style: { stroke: { widthMm: 0.6, dashMm: [2, 1] }, point: { symbol: "circle", sizeMm: 2 } }, source: TEST_SOURCE };
+    const split = group(renderMap(map([roads]), { paths: { relative: true, decimals: 1 } }), "test-map-roads");
+    const merged = group(renderMap(map([roads]), { paths: { relative: true, decimals: 1, merge: true } }), "test-map-roads");
+    // A line has fill="none" and then its stroke. The area with no fill has fill="none" and then fill-rule.
+    const lines = (body: string): string[] => [...body.matchAll(/<path d="([^"]*)" fill="none" stroke=/g)].map((match) => match[1]!);
+    expect(lines(split)).toHaveLength(2);
+    expect(lines(merged)).toEqual([lines(split).join("")]);
+    // The area and the point stay as they are, above the one path of the lines.
+    const rest = (body: string): string => body.replace(/<path d="[^"]*" fill="none" stroke=[^>]*\/>/g, "");
+    expect(rest(merged)).toBe(rest(split));
+    expect(merged.length).toBeLessThan(split.length);
+  });
+
+  it("does not change a layer with no stroke or with no line, with the option merge", () => {
+    const parks = LAYERS[0]!;
+    const wellsLayer = LAYERS[2]!;
+    for (const layer of [parks, wellsLayer]) {
+      expect(renderMap(map([layer]), { paths: { merge: true } })).toBe(renderMap(map([layer])));
+    }
+  });
+
   it("clips an area to the frame, and gives one path for an area with no hatch", () => {
     const big = feature({ type: "Polygon", coordinates: [[at(-20, -20), at(20, -20), at(20, 20), at(-20, 20), at(-20, -20)]] });
     const water: Layer = { id: "water", features: [big, farPark], style: { fill: { gray: 0.7 }, stroke: { widthMm: 0.3 } }, source: TEST_SOURCE };
