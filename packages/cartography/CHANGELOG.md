@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+### Patch Changes
+
+- e09a8f4: `renderMap` clips each line and each area to the frame, so a part out of the frame is not in the SVG. A long route on a page of an atlas gives only its part on the page. An area with no hatch is one path, not two. The drawing does not change.
+- 74f50e1: An automated dependency update changes the shipped files, so this PATCH ships them.
+- cdb9d9f: The release train: the ranges of @mark1russell7/text change to a version outside the old range.
+
 ## 0.2.1
 
 The release train changes the range of `@mark1russell7/text` to a version outside the old range. The public types do not name @mark1russell7/text.
