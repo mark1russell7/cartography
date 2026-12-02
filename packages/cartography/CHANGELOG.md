@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4
+
+### Patch Changes
+
+- 7df80c6: The path option `merge` puts the lines of each layer in one path. The drawing is the same, and each feature does not repeat the style text. The areas and the points do not change.
+
 ## 0.2.3
 
 ### Patch Changes
