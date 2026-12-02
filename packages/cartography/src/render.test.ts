@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MapError } from "./errors.ts";
 import { frameView, type FrameView } from "./frame.ts";
 import { attributionLines, checkMap, fitFrame, frameAttribution, geometryPath, mapMargins, renderMap, type Layer, type MapDocument, type Source } from "./render.ts";
+import { grayColor } from "./style.ts";
 
 // A made-up town at a made-up center. It is not the place of a person.
 const CENTER: LatLon = { lat: 45, lon: 10 };
@@ -86,11 +87,43 @@ describe("renderMap", () => {
   it("applies the filter of a layer", () => {
     const roads = group(svg, "test-map-roads");
     expect(roads.match(/<path /g)).toHaveLength(1);
-    // The main road goes from west to east, so its two points have almost the same y. Its ends are off the frame.
+    // The main road goes from west to east, so its two points have almost the same y. The clip cuts its ends out of the frame.
     const [, x1, y1, x2, y2] = /M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)/.exec(roads)!.map(Number);
     expect(y1).toBeCloseTo(y2!, 1);
     expect(x1).toBeLessThan(0);
     expect(x2).toBeGreaterThan(180);
+  });
+
+  it("clips a long line to the frame, and gives one part for each pass across the frame", () => {
+    // A line of 241 points from 30 km west to 30 km east, then back 20 km to the north: the frame is 4.3 km wide.
+    const west = Array.from({ length: 241 }, (_, i) => at(-30 + i * 0.25, 0));
+    const back = Array.from({ length: 241 }, (_, i) => at(30 - i * 0.25, 1));
+    const long: Layer = { id: "long", features: [feature({ type: "MultiLineString", coordinates: [west, back] })], style: { stroke: { widthMm: 0.5 } }, source: TEST_SOURCE };
+    const path = group(renderMap(map([long])), "test-map-long");
+    expect(path.match(/M/g)).toHaveLength(2);
+    const values = [...path.matchAll(/(-?[d.]+) (-?[d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])] as const);
+    expect(values.length).toBeLessThan(60);
+    for (const [x, y] of values) {
+      expect(x).toBeGreaterThanOrEqual(-1.5);
+      expect(x).toBeLessThanOrEqual(181.5);
+      expect(y).toBeGreaterThanOrEqual(-1.5);
+      expect(y).toBeLessThanOrEqual(241.5);
+    }
+  });
+
+  it("clips an area to the frame, and gives one path for an area with no hatch", () => {
+    const big = feature({ type: "Polygon", coordinates: [[at(-20, -20), at(20, -20), at(20, 20), at(-20, 20), at(-20, -20)]] });
+    const water: Layer = { id: "water", features: [big, farPark], style: { fill: { gray: 0.7 }, stroke: { widthMm: 0.3 } }, source: TEST_SOURCE };
+    const paths = group(renderMap(map([water])), "test-map-water");
+    expect(paths.match(/<path /g)).toHaveLength(1);
+    expect(paths).toContain(`fill="${grayColor(0.7)}"`);
+    expect(paths).toContain("stroke-width=");
+    const values = [...paths.matchAll(/[ML](-?[d.]+) (-?[d.]+)/g)].map((match) => [Number(match[1]), Number(match[2])] as const);
+    expect(values.length).toBeLessThanOrEqual(6);
+    for (const [x, y] of values) {
+      expect(Math.min(Math.abs(x + 1.3), Math.abs(x - 181.3))).toBeLessThan(1e-9);
+      expect(Math.min(Math.abs(y + 1.3), Math.abs(y - 241.3))).toBeLessThan(1e-9);
+    }
   });
 
   it("puts the scale bars, the legend, the north arrow and the attribution below the map", () => {
