@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+### Patch Changes
+
+- 1e399aa: The release train: the ranges of @mark1russell7/text change to a version outside the old range.
+
 ## 0.2.4
 
 ### Patch Changes
