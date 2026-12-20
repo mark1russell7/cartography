@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.22
+
+### Patch Changes
+
+- Updated dependencies [56f4cb5]
+  - @mark1russell7/cartography@0.2.11
+
 ## 0.1.21
 
 ### Patch Changes
