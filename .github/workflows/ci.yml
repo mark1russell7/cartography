@@ -214,7 +214,7 @@ jobs:
       - if: steps.changes.outputs.match == 'true' || steps.boundary-changes.outputs.match == 'true'
         uses: mark1russell7/template/.github/actions/setup-pnpm@07b6c23e2b9df1b144b41e230bf37f70a1f86c2c # main: it installs pnpm with no Node on the runner
         with:
-          package_json_file: next/package.json
+          package-json-file: next/package.json
       - if: steps.changes.outputs.match == 'true' || steps.boundary-changes.outputs.match == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
