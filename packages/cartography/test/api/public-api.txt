@@ -16,85 +16,657 @@ type AtlasPolygon: dist/index.d.ts#AtlasPolygon
 type AtlasRegion: dist/index.d.ts#AtlasRegion
 type AtlasRegionPlan: dist/index.d.ts#AtlasRegionPlan
 type AtlasUnion: dist/index.d.ts#AtlasUnion
-type AttributionOptions: dist/index.d.ts#AttributionOptions
-EDGE_TEXT_MM: dist/index.d.ts#EDGE_TEXT_MM
-type EdgeMark: dist/index.d.ts#EdgeMark
-FRAME_EDGES: dist/index.d.ts#FRAME_EDGES
-type FillStyle: dist/index.d.ts#FillStyle
-type Filter: dist/index.d.ts#Filter
-type FilterValue: dist/index.d.ts#FilterValue
-type FitOptions: dist/index.d.ts#FitOptions
-type Frame: dist/index.d.ts#Frame
-type FrameAroundOptions: dist/index.d.ts#FrameAroundOptions
-type FrameEdge: dist/index.d.ts#FrameEdge
-type FrameFit: dist/index.d.ts#FrameFit
-type FrameView: dist/index.d.ts#FrameView
-type GeometryKind: dist/index.d.ts#GeometryKind
-type HatchStyle: dist/index.d.ts#HatchStyle
-type LabelFont: dist/index.d.ts#LabelFont
-type LabelLayer: dist/index.d.ts#LabelLayer
-type LabelPlacement: dist/index.d.ts#LabelPlacement
-type LabelRule: dist/index.d.ts#LabelRule
-type Layer: dist/index.d.ts#Layer
-type LegendPlace: dist/index.d.ts#LegendPlace
-type MapDocument: dist/index.d.ts#MapDocument
+type AttributionOptions: dist/render.chunk.d.ts#AttributionOptions
+EDGE_TEXT_MM: dist/render.chunk.d.ts#EDGE_TEXT_MM
+type EdgeMark: dist/render.chunk.d.ts#EdgeMark
+FRAME_EDGES: dist/render.chunk.d.ts#FRAME_EDGES
+type FillStyle: dist/render.chunk.d.ts#FillStyle
+type Filter: dist/render.chunk.d.ts#Filter
+type FilterValue: dist/render.chunk.d.ts#FilterValue
+type FitOptions: dist/render.chunk.d.ts#FitOptions
+type Frame: dist/render.chunk.d.ts#Frame
+type FrameAroundOptions: dist/render.chunk.d.ts#FrameAroundOptions
+type FrameEdge: dist/render.chunk.d.ts#FrameEdge
+type FrameFit: dist/render.chunk.d.ts#FrameFit
+type FrameView: dist/render.chunk.d.ts#FrameView
+type GeometryKind: dist/render.chunk.d.ts#GeometryKind
+type HatchStyle: dist/render.chunk.d.ts#HatchStyle
+type LabelFont: dist/render.chunk.d.ts#LabelFont
+type LabelLayer: dist/render.chunk.d.ts#LabelLayer
+type LabelPlacement: dist/render.chunk.d.ts#LabelPlacement
+type LabelRule: dist/render.chunk.d.ts#LabelRule
+type Layer: dist/render.chunk.d.ts#Layer
+type LegendPlace: dist/render.chunk.d.ts#LegendPlace
+type MapDocument: dist/render.chunk.d.ts#MapDocument
 MapError: dist/index.d.ts#MapError
 type MapErrorCode: dist/index.d.ts#MapErrorCode
-type MapMargins: dist/index.d.ts#MapMargins
-type MapSpace: dist/index.d.ts#MapSpace
-type MarkPaint: dist/index.d.ts#MarkPaint
-NICE_SCALE_STEPS: dist/index.d.ts#NICE_SCALE_STEPS
-type PaperPoint: dist/index.d.ts#PaperPoint
-type PathOptions: dist/index.d.ts#PathOptions
-type PlacedLabel: dist/index.d.ts#PlacedLabel
-type PointStyle: dist/index.d.ts#PointStyle
-type PointSymbol: dist/index.d.ts#PointSymbol
+type MapMargins: dist/render.chunk.d.ts#MapMargins
+type MapSpace: dist/render.chunk.d.ts#MapSpace
+type MarkPaint: dist/render.chunk.d.ts#MarkPaint
+NICE_SCALE_STEPS: dist/render.chunk.d.ts#NICE_SCALE_STEPS
+type PaperPoint: dist/render.chunk.d.ts#PaperPoint
+type PathOptions: dist/render.chunk.d.ts#PathOptions
+type PlacedLabel: dist/render.chunk.d.ts#PlacedLabel
+type PointStyle: dist/render.chunk.d.ts#PointStyle
+type PointSymbol: dist/render.chunk.d.ts#PointSymbol
 type RegionAtlas: dist/index.d.ts#RegionAtlas
-type RenderOptions: dist/index.d.ts#RenderOptions
-SCALE_BAR_ROW_MM: dist/index.d.ts#SCALE_BAR_ROW_MM
-type ScaleBarLength: dist/index.d.ts#ScaleBarLength
-type ScaleBarUnits: dist/index.d.ts#ScaleBarUnits
-type Source: dist/index.d.ts#Source
-type StrokeStyle: dist/index.d.ts#StrokeStyle
-type Style: dist/index.d.ts#Style
+type RenderOptions: dist/render.chunk.d.ts#RenderOptions
+SCALE_BAR_ROW_MM: dist/render.chunk.d.ts#SCALE_BAR_ROW_MM
+type ScaleBarLength: dist/render.chunk.d.ts#ScaleBarLength
+type ScaleBarUnits: dist/render.chunk.d.ts#ScaleBarUnits
+type Source: dist/render.chunk.d.ts#Source
+type StrokeStyle: dist/render.chunk.d.ts#StrokeStyle
+type Style: dist/render.chunk.d.ts#Style
 atlasIndexFrame: dist/index.d.ts#atlasIndexFrame
 atlasOutlines: dist/index.d.ts#atlasOutlines
 atlasPages: dist/index.d.ts#atlasPages
 atlasRegionPages: dist/index.d.ts#atlasRegionPages
-attributionLines: dist/index.d.ts#attributionLines
-checkFilter: dist/index.d.ts#checkFilter
-checkFrame: dist/index.d.ts#checkFrame
-checkLabelRule: dist/index.d.ts#checkLabelRule
-checkMap: dist/index.d.ts#checkMap
-checkStyle: dist/index.d.ts#checkStyle
+attributionLines: dist/render.chunk.d.ts#attributionLines
+checkFilter: dist/render.chunk.d.ts#checkFilter
+checkFrame: dist/render.chunk.d.ts#checkFrame
+checkLabelRule: dist/render.chunk.d.ts#checkLabelRule
+checkMap: dist/render.chunk.d.ts#checkMap
+checkStyle: dist/render.chunk.d.ts#checkStyle
 columnName: dist/index.d.ts#columnName
-edgeMarks: dist/index.d.ts#edgeMarks
-fitFrame: dist/index.d.ts#fitFrame
-frameAround: dist/index.d.ts#frameAround
-frameAttribution: dist/index.d.ts#frameAttribution
-frameBBox: dist/index.d.ts#frameBBox
-frameView: dist/index.d.ts#frameView
-geometryKind: dist/index.d.ts#geometryKind
-geometryPath: dist/index.d.ts#geometryPath
-grayColor: dist/index.d.ts#grayColor
-hatchPattern: dist/index.d.ts#hatchPattern
-labelText: dist/index.d.ts#labelText
-labelsSvg: dist/index.d.ts#labelsSvg
-mapLabels: dist/index.d.ts#mapLabels
-mapMargins: dist/index.d.ts#mapMargins
-matchesFilter: dist/index.d.ts#matchesFilter
-mm: dist/index.d.ts#mm
-niceNumber: dist/index.d.ts#niceNumber
-niceScale: dist/index.d.ts#niceScale
-northArrowSvg: dist/index.d.ts#northArrowSvg
-placeLabels: dist/index.d.ts#placeLabels
-pointSymbol: dist/index.d.ts#pointSymbol
-renderMap: dist/index.d.ts#renderMap
-scaleBarLength: dist/index.d.ts#scaleBarLength
-scaleBarSvg: dist/index.d.ts#scaleBarSvg
-strokeAttributes: dist/index.d.ts#strokeAttributes
+edgeMarks: dist/render.chunk.d.ts#edgeMarks
+fitFrame: dist/render.chunk.d.ts#fitFrame
+frameAround: dist/render.chunk.d.ts#frameAround
+frameAttribution: dist/render.chunk.d.ts#frameAttribution
+frameBBox: dist/render.chunk.d.ts#frameBBox
+frameView: dist/render.chunk.d.ts#frameView
+geometryKind: dist/render.chunk.d.ts#geometryKind
+geometryPath: dist/render.chunk.d.ts#geometryPath
+grayColor: dist/render.chunk.d.ts#grayColor
+hatchPattern: dist/render.chunk.d.ts#hatchPattern
+labelText: dist/render.chunk.d.ts#labelText
+labelsSvg: dist/render.chunk.d.ts#labelsSvg
+mapLabels: dist/render.chunk.d.ts#mapLabels
+mapMargins: dist/render.chunk.d.ts#mapMargins
+matchesFilter: dist/render.chunk.d.ts#matchesFilter
+mm: dist/render.chunk.d.ts#mm
+niceNumber: dist/render.chunk.d.ts#niceNumber
+niceScale: dist/render.chunk.d.ts#niceScale
+northArrowSvg: dist/render.chunk.d.ts#northArrowSvg
+placeLabels: dist/render.chunk.d.ts#placeLabels
+pointSymbol: dist/render.chunk.d.ts#pointSymbol
+renderMap: dist/render.chunk.d.ts#renderMap
+scaleBarLength: dist/render.chunk.d.ts#scaleBarLength
+scaleBarSvg: dist/render.chunk.d.ts#scaleBarSvg
+strokeAttributes: dist/render.chunk.d.ts#strokeAttributes
+
+## ./catalog (dist/catalog.d.ts): names
+
+CATALOG: dist/catalog.d.ts#CATALOG
+MAP_LIST_LIMIT: dist/catalog.d.ts#MAP_LIST_LIMIT
+MAP_METRICS: dist/catalog.d.ts#MAP_METRICS
+MAP_RECORD: dist/catalog.d.ts#MAP_RECORD
+MAP_RENDER_ATTRIBUTES: dist/catalog.d.ts#MAP_RENDER_ATTRIBUTES
+MAP_RENDER_SPAN: dist/catalog.d.ts#MAP_RENDER_SPAN
+MAP_SCOPE: dist/catalog.d.ts#MAP_SCOPE
+type MapChild: dist/catalog.d.ts#MapChild
+type MapEvents: dist/catalog.d.ts#MapEvents
+type MapFrameData: dist/catalog.d.ts#MapFrameData
+type MapLogger: dist/catalog.d.ts#MapLogger
+type MapMedia: dist/catalog.d.ts#MapMedia
+type MapMountInput: dist/catalog.d.ts#MapMountInput
+type MapMounted: dist/catalog.d.ts#MapMounted
+type MapNode: dist/catalog.d.ts#MapNode
+type MapPage: dist/catalog.d.ts#MapPage
+type MapPick: dist/catalog.d.ts#MapPick
+type MapPicked: dist/catalog.d.ts#MapPicked
+type MapProps: dist/catalog.d.ts#MapProps
+type MapRenderCause: dist/catalog.d.ts#MapRenderCause
+type MapRenderFacts: dist/catalog.d.ts#MapRenderFacts
+type MapRows: dist/catalog.d.ts#MapRows
+type MapTelemetry: dist/catalog.d.ts#MapTelemetry
+frameFromData: dist/catalog.d.ts#frameFromData
+mountMap: dist/catalog.d.ts#mountMap
+pickAt: dist/catalog.d.ts#pickAt
 
 ## Declarations
+
+### dist/catalog.d.ts#CATALOG
+export declare const CATALOG: readonly (typeof MAP_RECORD)[];
+
+### dist/catalog.d.ts#MAP_LIST_LIMIT
+export declare const MAP_LIST_LIMIT = 50;
+
+### dist/catalog.d.ts#MAP_METRICS
+export declare const MAP_METRICS: {
+  readonly renders: "cartography.map.renders";
+  readonly duration: "cartography.map.render.duration";
+};
+
+### dist/catalog.d.ts#MAP_RECORD
+export declare const MAP_RECORD: {
+  readonly id: "map.frame";
+  readonly version: "1.0.0";
+  readonly kind: "diagram";
+  readonly places: readonly ["page"];
+  readonly title: "Map";
+  readonly hint: "A frame on the Earth with its layers, drawn as SVG. A scale bar, a north arrow, a legend and the source of each layer are always on it.";
+  readonly icon: readonly ["M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z", "M9 4v14", "M15 6v14"];
+  readonly layer: "map";
+  readonly order: 10;
+  readonly accepts: readonly [];
+  readonly props: {
+    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
+    readonly type: "object";
+    readonly additionalProperties: false;
+    readonly properties: {
+      readonly label: {
+        readonly type: "string";
+        readonly minLength: 1;
+        readonly description: "The name of the map for a person who does not see it. The default is the title of the map.";
+      };
+      readonly style: {
+        readonly type: "string";
+        readonly enum: readonly ["screen", "print"];
+        readonly description: "With screen, the map fills the width of its element and follows the color scheme. With print, it keeps its size on the paper, black on white. The default is screen.";
+      };
+      readonly legend: {
+        readonly type: "boolean";
+        readonly description: "With false, the map has no legend. The default is true.";
+      };
+      readonly id: {
+        readonly type: "string";
+        readonly pattern: "^[a-z][a-z0-9-]*$";
+        readonly description: "The identifier of the map: lower case letters, digits and hyphens that start with a letter. It starts each identifier in the SVG. The default is map.";
+      };
+      readonly frame: {
+        readonly type: "object";
+        readonly additionalProperties: false;
+        readonly required: readonly ["center", "scale", "widthMm", "heightMm"];
+        readonly properties: {
+          readonly projection: {
+            readonly type: "string";
+            readonly enum: readonly ["azimuthal-equidistant", "web-mercator"];
+            readonly description: "The projection. The default is azimuthal-equidistant at the center, for a map of a small area.";
+          };
+          readonly center: {
+            readonly type: "object";
+            readonly additionalProperties: false;
+            readonly required: readonly ["lat", "lon"];
+            readonly properties: {
+              readonly lat: {
+                readonly type: "number";
+                readonly minimum: -90;
+                readonly maximum: 90;
+              };
+              readonly lon: {
+                readonly type: "number";
+                readonly minimum: -180;
+                readonly maximum: 180;
+              };
+            };
+            readonly description: "The point on the Earth at the middle of the map, as WGS84 degrees.";
+          };
+          readonly scale: {
+            readonly type: "number";
+            readonly exclusiveMinimum: 0;
+            readonly description: "The denominator of the scale at the center: 24000 for the scale 1:24,000.";
+          };
+          readonly widthMm: {
+            readonly type: "number";
+            readonly exclusiveMinimum: 0;
+            readonly description: "The width of the map on the paper, in millimetres.";
+          };
+          readonly heightMm: {
+            readonly type: "number";
+            readonly exclusiveMinimum: 0;
+            readonly description: "The height of the map on the paper, in millimetres.";
+          };
+        };
+        readonly description: "The frame of the map: the part of the Earth that it shows, its scale and its size on the paper.";
+      };
+      readonly layers: {
+        readonly type: "array";
+        readonly items: {
+          readonly type: "object";
+          readonly additionalProperties: false;
+          readonly required: readonly ["id", "features", "style", "source"];
+          readonly properties: {
+            readonly id: {
+              readonly type: "string";
+              readonly pattern: "^[a-z][a-z0-9-]*$";
+            };
+            readonly features: {
+              readonly type: "array";
+              readonly items: {
+                readonly type: "object";
+                readonly required: readonly ["type", "geometry"];
+                readonly properties: {
+                  readonly type: {
+                    readonly const: "Feature";
+                  };
+                };
+              };
+              readonly description: "GeoJSON features. Their positions are [lon, lat] on WGS84.";
+            };
+            readonly style: {
+              readonly type: "object";
+              readonly description: "The black and white style of the layer: a stroke, a fill, or a point symbol.";
+            };
+            readonly source: {
+              readonly type: "object";
+              readonly additionalProperties: false;
+              readonly required: readonly ["title", "license"];
+              readonly properties: {
+                readonly title: {
+                  readonly type: "string";
+                  readonly minLength: 1;
+                };
+                readonly license: {
+                  readonly type: "string";
+                  readonly minLength: 1;
+                };
+                readonly url: {
+                  readonly type: "string";
+                };
+                readonly date: {
+                  readonly type: "string";
+                };
+              };
+              readonly description: "The source of the features. The attribution of the map names it.";
+            };
+            readonly filter: {
+              readonly type: "object";
+              readonly description: "The filter of the features. No filter keeps each feature.";
+            };
+            readonly legend: {
+              readonly type: "string";
+              readonly minLength: 1;
+              readonly description: "The text of the layer in the legend.";
+            };
+            readonly simplifyMm: {
+              readonly type: "number";
+              readonly exclusiveMinimum: 0;
+            };
+            readonly label: {
+              readonly type: "object";
+              readonly description: "The rule of the labels of the features.";
+            };
+          };
+        };
+        readonly description: "The layers, from the bottom to the top. Each layer has a source with a title and a license.";
+      };
+    };
+  };
+  readonly actions: readonly [{
+    readonly event: "pick";
+    readonly payload: {
+      readonly type: "object";
+      readonly additionalProperties: false;
+      readonly required: readonly ["layer", "index"];
+      readonly properties: {
+        readonly layer: {
+          readonly type: readonly ["string", "null"];
+        };
+        readonly index: {
+          readonly type: readonly ["integer", "null"];
+        };
+        readonly id: {
+          readonly type: readonly ["string", "number", "null"];
+        };
+        readonly properties: {
+          readonly type: readonly ["object", "null"];
+        };
+      };
+    };
+    readonly says: "A person chose a feature on the map or in its list, or left it. The payload names the layer and the place of the feature in it.";
+  }];
+  readonly module: {
+    readonly href: "/shared/cartography/catalog.js";
+    readonly export: "mountMap";
+  };
+  readonly fits: readonly [{
+    readonly words: readonly ["map", "place", "region", "area", "route", "location"];
+    readonly weight: 3;
+  }, {
+    readonly words: readonly ["shelter", "evacuation", "road", "scale", "print", "atlas", "geography"];
+    readonly weight: 2;
+  }];
+  readonly preview: {
+    readonly props: {
+      readonly label: "A park with a path and a shelter";
+      readonly frame: {
+        readonly center: {
+          readonly lat: 45;
+          readonly lon: 10;
+        };
+        readonly scale: 5000;
+        readonly widthMm: 120;
+        readonly heightMm: 80;
+      };
+      readonly layers: readonly [{
+        readonly id: "park";
+        readonly features: readonly [{
+          readonly type: "Feature";
+          readonly properties: {
+            readonly name: "Park";
+          };
+          readonly geometry: {
+            readonly type: "Polygon";
+            readonly coordinates: readonly [readonly [readonly [9.997, 44.9985], readonly [10.003, 44.9985], readonly [10.003, 45.0015], readonly [9.997, 45.0015], readonly [9.997, 44.9985]]];
+          };
+        }];
+        readonly style: {
+          readonly fill: {
+            readonly gray: 0.88;
+          };
+          readonly stroke: {
+            readonly widthMm: 0.3;
+          };
+        };
+        readonly source: {
+          readonly title: "© Example mapmakers";
+          readonly license: "CC0 1.0";
+        };
+        readonly legend: "Park";
+      }, {
+        readonly id: "path";
+        readonly features: readonly [{
+          readonly type: "Feature";
+          readonly properties: {
+            readonly name: "Main path";
+          };
+          readonly geometry: {
+            readonly type: "LineString";
+            readonly coordinates: readonly [readonly [9.998, 44.999], readonly [10, 45], readonly [10.002, 45.001]];
+          };
+        }];
+        readonly style: {
+          readonly stroke: {
+            readonly widthMm: 0.6;
+            readonly dashMm: readonly [2, 1];
+          };
+        };
+        readonly source: {
+          readonly title: "© Example mapmakers";
+          readonly license: "CC0 1.0";
+        };
+        readonly legend: "Path";
+      }, {
+        readonly id: "shelter";
+        readonly features: readonly [{
+          readonly type: "Feature";
+          readonly properties: {
+            readonly name: "Shelter";
+          };
+          readonly geometry: {
+            readonly type: "Point";
+            readonly coordinates: readonly [10, 45];
+          };
+        }];
+        readonly style: {
+          readonly point: {
+            readonly symbol: "triangle";
+            readonly sizeMm: 3;
+          };
+        };
+        readonly source: {
+          readonly title: "© Example mapmakers";
+          readonly license: "CC0 1.0";
+        };
+        readonly legend: "Shelter";
+      }];
+    };
+  };
+  readonly tests: {
+    readonly fit: readonly [{
+      readonly props: {
+        readonly frame: {
+          readonly center: {
+            readonly lat: 45;
+            readonly lon: 10;
+          };
+          readonly scale: 24000;
+          readonly widthMm: 100;
+          readonly heightMm: 100;
+        };
+        readonly layers: readonly [{
+          readonly id: "points";
+          readonly features: readonly [{
+            readonly type: "Feature";
+            readonly properties: null;
+            readonly geometry: {
+              readonly type: "Point";
+              readonly coordinates: readonly [10, 45];
+            };
+          }];
+          readonly style: {
+            readonly point: {
+              readonly symbol: "circle";
+              readonly sizeMm: 2;
+            };
+          };
+          readonly source: {
+            readonly title: "A source";
+            readonly license: "CC0 1.0";
+          };
+        }];
+      };
+    }, {
+      readonly props: {};
+    }, {
+      readonly props: {
+        readonly label: "A web map";
+        readonly style: "print";
+        readonly legend: false;
+        readonly id: "town";
+        readonly frame: {
+          readonly projection: "web-mercator";
+          readonly center: {
+            readonly lat: 0;
+            readonly lon: 0;
+          };
+          readonly scale: 1000000;
+          readonly widthMm: 180;
+          readonly heightMm: 120;
+        };
+        readonly layers: readonly [];
+      };
+    }];
+    readonly misfit: readonly [{
+      readonly props: {
+        readonly style: "poster";
+      };
+      readonly field: "/props/style";
+    }, {
+      readonly props: {
+        readonly colour: "red";
+      };
+      readonly field: "/props/colour";
+    }, {
+      readonly props: {
+        readonly frame: {
+          readonly center: {
+            readonly lat: 45;
+            readonly lon: 10;
+          };
+          readonly scale: -1;
+          readonly widthMm: 100;
+          readonly heightMm: 100;
+        };
+      };
+      readonly field: "/props/frame/scale";
+    }, {
+      readonly props: {
+        readonly layers: readonly [{
+          readonly id: "roads";
+          readonly features: readonly [];
+          readonly style: {
+            readonly stroke: {
+              readonly widthMm: 0.5;
+            };
+          };
+          readonly source: {
+            readonly title: "Roads";
+            readonly license: "";
+          };
+        }];
+      };
+      readonly field: "/props/layers/0/source/license";
+    }, {
+      readonly props: {};
+      readonly rows: {
+        readonly places: readonly [];
+      };
+      readonly field: "/rows";
+    }];
+  };
+};
+
+### dist/catalog.d.ts#MAP_RENDER_ATTRIBUTES
+export declare const MAP_RENDER_ATTRIBUTES: {
+  readonly cause: "cartography.map.cause";
+  readonly state: "cartography.map.state";
+  readonly marks: "cartography.map.features";
+  readonly error: "error.type";
+};
+
+### dist/catalog.d.ts#MAP_RENDER_SPAN
+export declare const MAP_RENDER_SPAN = "cartography.map.render";
+
+### dist/catalog.d.ts#MAP_SCOPE
+export declare const MAP_SCOPE = "@mark1russell7/cartography/catalog";
+
+### dist/catalog.d.ts#MapChild
+interface MapChild {
+  readonly ownerDocument: unknown;
+}
+
+### dist/catalog.d.ts#MapEvents
+interface MapEvents {
+  addEventListener(type: string, listener: (event: unknown) => void): void;
+  removeEventListener(type: string, listener: (event: unknown) => void): void;
+}
+
+### dist/catalog.d.ts#MapFrameData
+interface MapFrameData {
+  readonly projection?: "azimuthal-equidistant" | "web-mercator" | undefined;
+  readonly center: LatLon;
+  readonly scale: number;
+  readonly widthMm: number;
+  readonly heightMm: number;
+}
+
+### dist/catalog.d.ts#MapLogger
+interface MapLogger {
+  warn(message: string, attributes: Readonly<Record<string, string>>): void;
+}
+
+### dist/catalog.d.ts#MapMedia
+interface MapMedia extends MapEvents {
+  readonly matches: boolean;
+}
+
+### dist/catalog.d.ts#MapMountInput
+interface MapMountInput {
+  readonly props?: MapProps | null | undefined;
+  readonly rows?: MapRows | null | undefined;
+  readonly emit?: ((event: string, payload?: unknown) => void) | undefined;
+  readonly theme?: "light" | "dark" | undefined;
+  readonly logger?: MapLogger | undefined;
+  readonly telemetry?: MapTelemetry | undefined;
+}
+
+### dist/catalog.d.ts#MapMounted
+interface MapMounted {
+  update(rows: MapRows | null | undefined, props?: MapProps | null): void;
+  destroy(): void;
+}
+
+### dist/catalog.d.ts#MapNode
+interface MapNode extends MapEvents {
+  readonly ownerDocument: MapPage;
+  className: string;
+  textContent: string | null;
+  innerHTML: string;
+  tabIndex: number;
+  readonly style: {
+    filter: string;
+    colorScheme: string;
+    overflowX: string;
+    width: string;
+    maxWidth: string;
+  };
+  setAttribute(name: string, value: string): void;
+  removeAttribute(name: string): void;
+  append(...items: (MapChild | string)[]): void;
+  replaceChildren(...items: (MapChild | string)[]): void;
+  remove(): void;
+  getBoundingClientRect(): {
+    readonly left: number;
+    readonly top: number;
+    readonly width: number;
+  };
+}
+
+### dist/catalog.d.ts#MapPage
+interface MapPage {
+  createElement(tag: string): MapNode;
+  readonly defaultView?: {
+    matchMedia?(query: string): MapMedia;
+  } | null | undefined;
+}
+
+### dist/catalog.d.ts#MapPick
+interface MapPick {
+  readonly layer: number;
+  readonly index: number;
+  readonly distanceMm: number;
+}
+
+### dist/catalog.d.ts#MapPicked
+interface MapPicked {
+  readonly layer: string | null;
+  readonly index: number | null;
+  readonly id?: string | number | null;
+  readonly properties?: {
+    readonly [name: string]: unknown;
+  } | null;
+}
+
+### dist/catalog.d.ts#MapProps
+interface MapProps {
+  readonly label?: string | undefined;
+  readonly style?: "screen" | "print" | undefined;
+  readonly legend?: boolean | undefined;
+  readonly id?: string | undefined;
+  readonly frame?: MapFrameData | undefined;
+  readonly layers?: readonly Layer[] | undefined;
+}
+
+### dist/catalog.d.ts#MapRenderCause
+type MapRenderCause = "create" | "data";
+
+### dist/catalog.d.ts#MapRenderFacts
+interface MapRenderFacts {
+  readonly state: "ready" | "empty" | "fault";
+  readonly marks: number;
+}
+
+### dist/catalog.d.ts#MapRows
+interface MapRows {
+  readonly frame?: MapFrameData | undefined;
+  readonly layers?: readonly Layer[] | undefined;
+}
+
+### dist/catalog.d.ts#MapTelemetry
+interface MapTelemetry {
+  readonly tracer?: MapTracer | undefined;
+  readonly meter?: MapMeter | undefined;
+}
+
+### dist/catalog.d.ts#frameFromData
+export declare function frameFromData(data: MapFrameData): Frame;
+
+### dist/catalog.d.ts#mountMap
+export declare function mountMap(element: MapNode, input: MapMountInput): MapMounted;
+
+### dist/catalog.d.ts#pickAt
+export declare function pickAt(map: MapDocument, at: Point, toleranceMm: number): MapPick | undefined;
 
 ### dist/index.d.ts#ATLAS_OVERLAP_MM
 export declare const ATLAS_OVERLAP_MM = 10;
@@ -166,15 +738,48 @@ interface AtlasUnion {
   readonly regions: readonly AtlasRegion[];
 }
 
-### dist/index.d.ts#AttributionOptions
+### dist/index.d.ts#MapError
+export declare class MapError extends Error {
+  readonly code: MapErrorCode;
+  constructor(code: MapErrorCode, message: string);
+}
+
+### dist/index.d.ts#MapErrorCode
+type MapErrorCode = "frame" | "id" | "filter" | "style" | "source" | "label" | "atlas";
+
+### dist/index.d.ts#RegionAtlas
+interface RegionAtlas {
+  readonly plan: AtlasRegionPlan;
+  readonly middle: LatLon;
+  readonly columns: number;
+  readonly rows: number;
+  readonly pages: readonly AtlasPage[];
+}
+
+### dist/index.d.ts#atlasIndexFrame
+export declare function atlasIndexFrame(atlas: Atlas | RegionAtlas, widthMm: number, heightMm: number): Frame;
+
+### dist/index.d.ts#atlasOutlines
+export declare function atlasOutlines(atlas: Atlas | RegionAtlas, pointsPerEdge?: number): Feature[];
+
+### dist/index.d.ts#atlasPages
+export declare function atlasPages(plan: AtlasPlan): Atlas;
+
+### dist/index.d.ts#atlasRegionPages
+export declare function atlasRegionPages(plan: AtlasRegionPlan): RegionAtlas;
+
+### dist/index.d.ts#columnName
+export declare function columnName(index: number): string;
+
+### dist/render.chunk.d.ts#AttributionOptions
 interface AttributionOptions {
   readonly scale?: boolean;
 }
 
-### dist/index.d.ts#EDGE_TEXT_MM
-export declare const EDGE_TEXT_MM = 2.6;
+### dist/render.chunk.d.ts#EDGE_TEXT_MM
+declare const EDGE_TEXT_MM = 2.6;
 
-### dist/index.d.ts#EdgeMark
+### dist/render.chunk.d.ts#EdgeMark
 interface EdgeMark {
   readonly edge: FrameEdge;
   readonly x: number;
@@ -184,16 +789,16 @@ interface EdgeMark {
   readonly svg: string;
 }
 
-### dist/index.d.ts#FRAME_EDGES
-export declare const FRAME_EDGES: readonly FrameEdge[];
+### dist/render.chunk.d.ts#FRAME_EDGES
+declare const FRAME_EDGES: readonly FrameEdge[];
 
-### dist/index.d.ts#FillStyle
+### dist/render.chunk.d.ts#FillStyle
 interface FillStyle {
   readonly gray?: number;
   readonly hatch?: HatchStyle;
 }
 
-### dist/index.d.ts#Filter
+### dist/render.chunk.d.ts#Filter
 type Filter = {
   readonly all: readonly Filter[];
 } | {
@@ -210,16 +815,16 @@ type Filter = {
   readonly geometry: GeometryKind;
 };
 
-### dist/index.d.ts#FilterValue
+### dist/render.chunk.d.ts#FilterValue
 type FilterValue = string | number | boolean;
 
-### dist/index.d.ts#FitOptions
+### dist/render.chunk.d.ts#FitOptions
 interface FitOptions {
   readonly labelFont?: LabelFont;
   readonly places?: readonly LegendPlace[];
 }
 
-### dist/index.d.ts#Frame
+### dist/render.chunk.d.ts#Frame
 interface Frame {
   readonly projection: Projection;
   readonly center: LatLon;
@@ -228,7 +833,7 @@ interface Frame {
   readonly heightMm: number;
 }
 
-### dist/index.d.ts#FrameAroundOptions
+### dist/render.chunk.d.ts#FrameAroundOptions
 interface FrameAroundOptions {
   readonly projection: (center: LatLon) => Projection;
   readonly widthMm: number;
@@ -238,10 +843,10 @@ interface FrameAroundOptions {
   readonly roundScale?: boolean;
 }
 
-### dist/index.d.ts#FrameEdge
+### dist/render.chunk.d.ts#FrameEdge
 type FrameEdge = "top" | "right" | "bottom" | "left";
 
-### dist/index.d.ts#FrameFit
+### dist/render.chunk.d.ts#FrameFit
 interface FrameFit {
   readonly widthMm: number;
   readonly heightMm: number;
@@ -249,7 +854,7 @@ interface FrameFit {
   readonly space: number;
 }
 
-### dist/index.d.ts#FrameView
+### dist/render.chunk.d.ts#FrameView
 interface FrameView {
   readonly frame: Frame;
   readonly mmPerMeter: number;
@@ -259,10 +864,10 @@ interface FrameView {
   readonly northDegrees: number;
 }
 
-### dist/index.d.ts#GeometryKind
+### dist/render.chunk.d.ts#GeometryKind
 type GeometryKind = "point" | "line" | "area" | "mixed";
 
-### dist/index.d.ts#HatchStyle
+### dist/render.chunk.d.ts#HatchStyle
 interface HatchStyle {
   readonly angleDegrees: number;
   readonly spacingMm: number;
@@ -270,13 +875,13 @@ interface HatchStyle {
   readonly cross?: boolean;
 }
 
-### dist/index.d.ts#LabelFont
+### dist/render.chunk.d.ts#LabelFont
 interface LabelFont {
   readonly family: string;
   readonly measure: (text: string, sizeMm: number) => number;
 }
 
-### dist/index.d.ts#LabelLayer
+### dist/render.chunk.d.ts#LabelLayer
 interface LabelLayer {
   readonly id: string;
   readonly features: readonly Feature[];
@@ -284,7 +889,7 @@ interface LabelLayer {
   readonly pointSizeMm?: number | undefined;
 }
 
-### dist/index.d.ts#LabelPlacement
+### dist/render.chunk.d.ts#LabelPlacement
 interface LabelPlacement {
   readonly placed: readonly PlacedLabel[];
   readonly skipped: readonly {
@@ -293,7 +898,7 @@ interface LabelPlacement {
   }[];
 }
 
-### dist/index.d.ts#LabelRule
+### dist/render.chunk.d.ts#LabelRule
 interface LabelRule {
   readonly properties: readonly string[];
   readonly sizeMm: number;
@@ -301,7 +906,7 @@ interface LabelRule {
   readonly repeatMm?: number;
 }
 
-### dist/index.d.ts#Layer
+### dist/render.chunk.d.ts#Layer
 interface Layer {
   readonly id: string;
   readonly features: readonly Feature[];
@@ -313,10 +918,10 @@ interface Layer {
   readonly label?: LabelRule;
 }
 
-### dist/index.d.ts#LegendPlace
+### dist/render.chunk.d.ts#LegendPlace
 type LegendPlace = "below" | "side";
 
-### dist/index.d.ts#MapDocument
+### dist/render.chunk.d.ts#MapDocument
 interface MapDocument {
   readonly id: string;
   readonly title: string;
@@ -328,51 +933,42 @@ interface MapDocument {
   readonly edges?: Readonly<Partial<Record<FrameEdge, string>>>;
 }
 
-### dist/index.d.ts#MapError
-export declare class MapError extends Error {
-  readonly code: MapErrorCode;
-  constructor(code: MapErrorCode, message: string);
-}
-
-### dist/index.d.ts#MapErrorCode
-type MapErrorCode = "frame" | "id" | "filter" | "style" | "source" | "label" | "atlas";
-
-### dist/index.d.ts#MapMargins
+### dist/render.chunk.d.ts#MapMargins
 interface MapMargins {
   readonly rightMm: number;
   readonly belowMm: number;
   readonly leastHeightMm: number;
 }
 
-### dist/index.d.ts#MapSpace
+### dist/render.chunk.d.ts#MapSpace
 interface MapSpace {
   readonly widthMm: number;
   readonly heightMm: number;
 }
 
-### dist/index.d.ts#MarkPaint
+### dist/render.chunk.d.ts#MarkPaint
 interface MarkPaint {
   readonly ink?: string;
   readonly paper?: string;
 }
 
-### dist/index.d.ts#NICE_SCALE_STEPS
-export declare const NICE_SCALE_STEPS: readonly number[];
+### dist/render.chunk.d.ts#NICE_SCALE_STEPS
+declare const NICE_SCALE_STEPS: readonly number[];
 
-### dist/index.d.ts#PaperPoint
+### dist/render.chunk.d.ts#PaperPoint
 interface PaperPoint {
   readonly x: number;
   readonly y: number;
 }
 
-### dist/index.d.ts#PathOptions
+### dist/render.chunk.d.ts#PathOptions
 interface PathOptions {
   readonly decimals?: number;
   readonly relative?: boolean;
   readonly merge?: boolean;
 }
 
-### dist/index.d.ts#PlacedLabel
+### dist/render.chunk.d.ts#PlacedLabel
 interface PlacedLabel {
   readonly layer: string;
   readonly text: string;
@@ -383,44 +979,35 @@ interface PlacedLabel {
   readonly widthMm: number;
 }
 
-### dist/index.d.ts#PointStyle
+### dist/render.chunk.d.ts#PointStyle
 interface PointStyle {
   readonly symbol: PointSymbol;
   readonly sizeMm: number;
   readonly filled?: boolean;
 }
 
-### dist/index.d.ts#PointSymbol
+### dist/render.chunk.d.ts#PointSymbol
 type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
 
-### dist/index.d.ts#RegionAtlas
-interface RegionAtlas {
-  readonly plan: AtlasRegionPlan;
-  readonly middle: LatLon;
-  readonly columns: number;
-  readonly rows: number;
-  readonly pages: readonly AtlasPage[];
-}
-
-### dist/index.d.ts#RenderOptions
+### dist/render.chunk.d.ts#RenderOptions
 interface RenderOptions {
   readonly labelFont?: LabelFont;
   readonly paths?: PathOptions;
 }
 
-### dist/index.d.ts#SCALE_BAR_ROW_MM
-export declare const SCALE_BAR_ROW_MM = 4.5;
+### dist/render.chunk.d.ts#SCALE_BAR_ROW_MM
+declare const SCALE_BAR_ROW_MM = 4.5;
 
-### dist/index.d.ts#ScaleBarLength
+### dist/render.chunk.d.ts#ScaleBarLength
 interface ScaleBarLength {
   readonly meters: number;
   readonly label: string;
 }
 
-### dist/index.d.ts#ScaleBarUnits
+### dist/render.chunk.d.ts#ScaleBarUnits
 type ScaleBarUnits = "metric" | "imperial" | "both" | "none";
 
-### dist/index.d.ts#Source
+### dist/render.chunk.d.ts#Source
 interface Source {
   readonly title: string;
   readonly license: string;
@@ -428,129 +1015,114 @@ interface Source {
   readonly date?: string;
 }
 
-### dist/index.d.ts#StrokeStyle
+### dist/render.chunk.d.ts#StrokeStyle
 interface StrokeStyle {
   readonly widthMm: number;
   readonly gray?: number;
   readonly dashMm?: readonly number[];
 }
 
-### dist/index.d.ts#Style
+### dist/render.chunk.d.ts#Style
 interface Style {
   readonly stroke?: StrokeStyle;
   readonly fill?: FillStyle;
   readonly point?: PointStyle;
 }
 
-### dist/index.d.ts#atlasIndexFrame
-export declare function atlasIndexFrame(atlas: Atlas | RegionAtlas, widthMm: number, heightMm: number): Frame;
+### dist/render.chunk.d.ts#attributionLines
+declare function attributionLines(map: MapDocument): string[];
 
-### dist/index.d.ts#atlasOutlines
-export declare function atlasOutlines(atlas: Atlas | RegionAtlas, pointsPerEdge?: number): Feature[];
+### dist/render.chunk.d.ts#checkFilter
+declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
 
-### dist/index.d.ts#atlasPages
-export declare function atlasPages(plan: AtlasPlan): Atlas;
+### dist/render.chunk.d.ts#checkFrame
+declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
 
-### dist/index.d.ts#atlasRegionPages
-export declare function atlasRegionPages(plan: AtlasRegionPlan): RegionAtlas;
+### dist/render.chunk.d.ts#checkLabelRule
+declare function checkLabelRule(rule: LabelRule, layer: string): void;
 
-### dist/index.d.ts#attributionLines
-export declare function attributionLines(map: MapDocument): string[];
+### dist/render.chunk.d.ts#checkMap
+declare function checkMap(map: MapDocument): void;
 
-### dist/index.d.ts#checkFilter
-export declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
+### dist/render.chunk.d.ts#checkStyle
+declare function checkStyle(style: Style, layer: string): void;
 
-### dist/index.d.ts#checkFrame
-export declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
+### dist/render.chunk.d.ts#edgeMarks
+declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
 
-### dist/index.d.ts#checkLabelRule
-export declare function checkLabelRule(rule: LabelRule, layer: string): void;
+### dist/render.chunk.d.ts#fitFrame
+declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
 
-### dist/index.d.ts#checkMap
-export declare function checkMap(map: MapDocument): void;
+### dist/render.chunk.d.ts#frameAround
+declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
 
-### dist/index.d.ts#checkStyle
-export declare function checkStyle(style: Style, layer: string): void;
+### dist/render.chunk.d.ts#frameAttribution
+declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
 
-### dist/index.d.ts#columnName
-export declare function columnName(index: number): string;
+### dist/render.chunk.d.ts#frameBBox
+declare function frameBBox(frame: Frame): BBox;
 
-### dist/index.d.ts#edgeMarks
-export declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
+### dist/render.chunk.d.ts#frameView
+declare function frameView(frame: Frame): FrameView;
 
-### dist/index.d.ts#fitFrame
-export declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
+### dist/render.chunk.d.ts#geometryKind
+declare function geometryKind(geometry: Geometry): GeometryKind;
 
-### dist/index.d.ts#frameAround
-export declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
+### dist/render.chunk.d.ts#geometryPath
+declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
 
-### dist/index.d.ts#frameAttribution
-export declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
+### dist/render.chunk.d.ts#grayColor
+declare function grayColor(gray: number): string;
 
-### dist/index.d.ts#frameBBox
-export declare function frameBBox(frame: Frame): BBox;
+### dist/render.chunk.d.ts#hatchPattern
+declare function hatchPattern(id: string, hatch: HatchStyle): string;
 
-### dist/index.d.ts#frameView
-export declare function frameView(frame: Frame): FrameView;
+### dist/render.chunk.d.ts#labelText
+declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
 
-### dist/index.d.ts#geometryKind
-export declare function geometryKind(geometry: Geometry): GeometryKind;
+### dist/render.chunk.d.ts#labelsSvg
+declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
 
-### dist/index.d.ts#geometryPath
-export declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
+### dist/render.chunk.d.ts#mapLabels
+declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
 
-### dist/index.d.ts#grayColor
-export declare function grayColor(gray: number): string;
+### dist/render.chunk.d.ts#mapMargins
+declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
 
-### dist/index.d.ts#hatchPattern
-export declare function hatchPattern(id: string, hatch: HatchStyle): string;
+### dist/render.chunk.d.ts#matchesFilter
+declare function matchesFilter(filter: Filter, feature: Feature): boolean;
 
-### dist/index.d.ts#labelText
-export declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
+### dist/render.chunk.d.ts#mm
+declare function mm(value: number): string;
 
-### dist/index.d.ts#labelsSvg
-export declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
+### dist/render.chunk.d.ts#niceNumber
+declare function niceNumber(max: number): number;
 
-### dist/index.d.ts#mapLabels
-export declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
+### dist/render.chunk.d.ts#niceScale
+declare function niceScale(value: number): number;
 
-### dist/index.d.ts#mapMargins
-export declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
+### dist/render.chunk.d.ts#northArrowSvg
+declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
 
-### dist/index.d.ts#matchesFilter
-export declare function matchesFilter(filter: Filter, feature: Feature): boolean;
-
-### dist/index.d.ts#mm
-export declare function mm(value: number): string;
-
-### dist/index.d.ts#niceNumber
-export declare function niceNumber(max: number): number;
-
-### dist/index.d.ts#niceScale
-export declare function niceScale(value: number): number;
-
-### dist/index.d.ts#northArrowSvg
-export declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
-
-### dist/index.d.ts#placeLabels
-export declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
+### dist/render.chunk.d.ts#placeLabels
+declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
   x: number;
   y: number;
   half: number;
   halfHeight?: number;
 }[]): LabelPlacement;
 
-### dist/index.d.ts#pointSymbol
-export declare function pointSymbol(point: PointStyle, x: number, y: number): string;
+### dist/render.chunk.d.ts#pointSymbol
+declare function pointSymbol(point: PointStyle, x: number, y: number): string;
 
-### dist/index.d.ts#renderMap
-export declare function renderMap(map: MapDocument, options?: RenderOptions): string;
+### dist/render.chunk.d.ts#renderMap
+declare function renderMap(map: MapDocument, options?: RenderOptions): string;
 
-### dist/index.d.ts#scaleBarLength
-export declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
+### dist/render.chunk.d.ts#scaleBarLength
+declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
 
-### dist/index.d.ts#scaleBarSvg
-export declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
+### dist/render.chunk.d.ts#scaleBarSvg
+declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
 
-### dist/index.d.ts#strokeAttributes
-export declare function strokeAttributes(stroke: StrokeStyle): string;
+### dist/render.chunk.d.ts#strokeAttributes
+declare function strokeAttributes(stroke: StrokeStyle): string;
