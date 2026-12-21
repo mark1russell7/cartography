@@ -91,6 +91,40 @@ const svg = renderMap({ ...map, layers: [roads] }, { labelFont });
 - The render puts the labels above the layers, in black with a white halo.
 - A text with no free place is in the list `skipped` of `mapLabels`. The SVG gives the count in `data-skipped`.
 
+## A map as a component of a page
+
+The entry `@mark1russell7/cartography/catalog` makes the map a component for a host of components, for example a page of `render-page`. It has the record `MAP_RECORD`, the live component `mountMap`, and the list `CATALOG` of the records of the package. The record is data for the entry `/catalog` of `@mark1russell7/splay`, and it passes `validate` of splay.
+
+```ts
+import { mountMap, type MapProps } from "@mark1russell7/cartography/catalog";
+
+const props: MapProps = {
+  label: "The roads of the town",
+  frame: { center: { lat: 45, lon: 10 }, scale: 24000, widthMm: 180, heightMm: 240 },
+  layers, // the layers of a map, as JSON
+};
+const mounted = mountMap(element, { props, emit: (event, payload) => console.log(event, payload), theme: "light" });
+mounted.update(null, { ...props, style: "print" });
+mounted.destroy();
+```
+
+| Part | Rules |
+| --- | --- |
+| Props | `frame` and `layers` are the map. `style` is `screen` or `print`. `label` names the map for a reader of the screen. `legend` is `false` for no legend. `id` starts the identifiers of the SVG. |
+| Rows | The registry of shapes of splay has no shape for a map, so the record accepts no rows. A host can give `{ frame, layers }` as `rows`, and they replace the props `frame` and `layers`. |
+| Event | `pick` gives the layer, the place and the properties of the chosen feature. It gives `null` fields when a person leaves the map. |
+| Screen | The SVG fills its element and works at 390 px. It follows `prefers-color-scheme`: the paper is dark in a dark page. |
+| Print | The SVG keeps its size on the paper, in black on white. A narrow element scrolls, and a keyboard reaches the scroll. |
+| Attribution | The list of the sources and the scale is text below the SVG. It is always there, also on a narrow element. |
+| Keyboard | The list "Map data as text" has a button for each feature, up to `MAP_LIST_LIMIT` for each layer. A button gives the same event as a click on the map. The key `Escape` leaves the choice. |
+| Errors | A map that cannot be drawn gives a warning to the `logger` and a text in the element. It does not throw. |
+| Telemetry | Each render has the span `cartography.map.render` and the metrics `cartography.map.renders` and `cartography.map.render.duration`, through the `telemetry` input. No signal has the title or the data of the map. |
+
+- The input of `mountMap` is `{ props, rows, emit, theme, telemetry, logger }`. The result is `{ update(rows, props), destroy() }`.
+- A click picks the nearest point or line within 8 pixels, or the area that holds the point. `pickAt` is the same function for a map in a program.
+- The function `frameFromData` makes a `Frame` from the JSON frame of the props. The default projection is the azimuthal equidistant projection at the center.
+- The entry has no DOM types. A browser `HTMLElement` fits `MapNode`.
+
 ## Rules
 
 - The scale of the frame is the true scale at the center. Use `azimuthalEquidistant` for a map of a small area.

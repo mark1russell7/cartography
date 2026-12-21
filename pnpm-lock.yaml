@@ -249,6 +249,9 @@ importers:
       '@mark1russell7/rigor-generators':
         specifier: ^0.2.0
         version: 0.2.10
+      '@mark1russell7/splay':
+        specifier: ^0.2.9
+        version: 0.2.9
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.11
@@ -665,6 +668,10 @@ packages:
     resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
     engines: {node: '>=22.12'}
 
+  '@mark1russell7/optional@1.7.0':
+    resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
+    engines: {node: '>=22.12'}
+
   '@mark1russell7/otel-ts@0.16.9':
     resolution: {integrity: sha512-131bc3hscP36k8dhO2v+7g9Cb0Mt9/vSZPlBRCluRMSJcsPysTqu5dblzjjP2yLz2VDENMMmCeTn8G5vyVZYhQ==}
     engines: {node: '>=22.15.0'}
@@ -820,6 +827,10 @@ packages:
         optional: true
       react:
         optional: true
+
+  '@mark1russell7/splay@0.2.9':
+    resolution: {integrity: sha512-2i6+hUzgwG1inb4VojHGE5SSprOFihT8yzVB5XpZZWQuAR1P2hoXPqSo7BzodypmFjR4X3qB3THV/R/lKYVOuQ==}
+    engines: {node: '>=22'}
 
   '@mark1russell7/ste-lint@0.12.0':
     resolution: {integrity: sha512-zeD3SmwOtjOyM3BEfL2h1ltyU4BkYcZ4YoFgciHf/CgChaoCO74uUIjho3YKBC4agWrqiuQwrv91AvL3LeKu3g==}
@@ -2264,6 +2275,8 @@ snapshots:
 
   '@mark1russell7/optional@1.6.0': {}
 
+  '@mark1russell7/optional@1.7.0': {}
+
   '@mark1russell7/otel-ts@0.16.9':
     dependencies:
       '@mark1russell7/text': 0.0.30
@@ -2309,6 +2322,10 @@ snapshots:
       '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.43
       '@mark1russell7/text': 0.0.39
+
+  '@mark1russell7/splay@0.2.9':
+    dependencies:
+      '@mark1russell7/optional': 1.7.0
 
   '@mark1russell7/ste-lint@0.12.0':
     dependencies:
