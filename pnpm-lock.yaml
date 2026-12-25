@@ -668,10 +668,6 @@ packages:
     resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/optional@1.7.0':
-    resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
-    engines: {node: '>=22.12'}
-
   '@mark1russell7/otel-ts@0.16.9':
     resolution: {integrity: sha512-131bc3hscP36k8dhO2v+7g9Cb0Mt9/vSZPlBRCluRMSJcsPysTqu5dblzjjP2yLz2VDENMMmCeTn8G5vyVZYhQ==}
     engines: {node: '>=22.15.0'}
@@ -2371,8 +2367,6 @@ snapshots:
       - async-browser-context
       - page-lifecycle-tracker
       - zod
-
-  '@mark1russell7/optional@1.7.0': {}
 
   '@mark1russell7/optional@1.7.0': {}
 
