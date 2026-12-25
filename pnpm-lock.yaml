@@ -271,7 +271,7 @@ importers:
   packages/cartography-emergency:
     dependencies:
       '@mark1russell7/cartography':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../cartography
     devDependencies:
       '@mark1russell7/cue':
