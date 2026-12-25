@@ -67,7 +67,7 @@
     "@mark1russell7/text": "^0.0.40"
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^2.0.0",
+    "@mark1russell7/cue": "^7.0.0",
     "@mark1russell7/rigor-generators": "^0.2.0",
     "@mark1russell7/splay": "^0.2.9",
     "@types/node": "^26.6.5",
