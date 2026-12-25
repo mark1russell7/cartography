@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.25
+
+### Patch Changes
+
+- 9c29292: The range of each package of this repository in `dependencies` is a caret range (`^`), and not one exact version. An app that installs two packages of this repository can then get one copy of a shared package.
+  
+  A replacement text comes from a function, so a value with a pattern such as `$&` stays as it is.
+- Updated dependencies [9c29292]
+  - @mark1russell7/cartography@0.2.14
+
 ## 0.1.24
 
 ### Patch Changes
