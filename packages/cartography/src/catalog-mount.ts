@@ -234,7 +234,7 @@ export function mountMap(element: MapNode, input: MapMountInput): MapMounted {
     const at = feature === undefined ? undefined : featureCenter(feature, frameView(current.map.frame));
     if (at !== undefined) {
       const ring = `cx="${at.x.toFixed(2)}" cy="${at.y.toFixed(2)}" r="${MARK_MM}" fill="none"`;
-      svg = svg.replace(/<\/svg>$/, `<g class="pick"><circle ${ring} stroke="#ffffff" stroke-width="1.2"/><circle ${ring} stroke="#000000" stroke-width="0.5"/></g></svg>`);
+      svg = svg.replace(/<\/svg>$/, () => `<g class="pick"><circle ${ring} stroke="#ffffff" stroke-width="1.2"/><circle ${ring} stroke="#000000" stroke-width="0.5"/></g></svg>`);
     }
     view.innerHTML = svg;
     for (const button of buttons) {

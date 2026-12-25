@@ -195,8 +195,8 @@ importers:
         specifier: ^0.4.0
         version: 0.4.0(@swc/core@1.16.30)(dependency-cruiser@18.9.1)
       '@mark1russell7/conventions':
-        specifier: ^0.70.1
-        version: 0.70.1
+        specifier: ^0.74.9
+        version: 0.74.9
       '@mark1russell7/cue':
         specifier: ^2.0.0
         version: 2.1.5
@@ -271,7 +271,7 @@ importers:
   packages/cartography-emergency:
     dependencies:
       '@mark1russell7/cartography':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../cartography
     devDependencies:
       '@mark1russell7/cue':
@@ -639,6 +639,11 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
+  '@mark1russell7/conventions@0.74.9':
+    resolution: {integrity: sha512-T8JzMLs5XQewcLkT1+4lBhYjRE4wBczK9yL7dUNVHpSsVGYXLm5qbBEwh00Av1nff02giXkMezhJqkaUi7NtOg==}
+    engines: {node: '>=22'}
+    hasBin: true
+
   '@mark1russell7/cue@2.1.5':
     resolution: {integrity: sha512-mmlHp9mw0YL7NCwF0bZclVclRkycDL7+hPTPyOqvKDjLz5U1ebSKlxb5VMKm5RMZyjGxwzEQdyJ+I15XaP63kQ==}
     engines: {node: '>=22'}
@@ -662,10 +667,6 @@ packages:
 
   '@mark1russell7/layout-contract@0.12.1':
     resolution: {integrity: sha512-baMXbeSJSCY11F55tcIBmiKjq4a0gVOPAEkohjXJjsECcXrx4kbrRho3ZDwpnSNY9pRz0zXcKUOO8KjzKoMuuQ==}
-    engines: {node: '>=22.12'}
-
-  '@mark1russell7/optional@1.7.0':
-    resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/optional@1.7.0':
@@ -2299,6 +2300,42 @@ snapshots:
       acorn: 8.19.0
       yaml: 2.9.1
 
+  '@mark1russell7/conventions@0.74.9':
+    dependencies:
+      '@mark1russell7/code-shape': 0.0.2
+      '@mark1russell7/collections': 0.12.6
+      '@mark1russell7/files': 0.0.13
+      '@mark1russell7/rigor-generators': 0.2.10
+      '@mark1russell7/text': 0.0.40
+      acorn: 8.19.0
+      semver: 7.8.6
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - '@grafana/faro-web-sdk'
+      - '@mark1russell7/lag'
+      - '@opentelemetry/auto-instrumentations-web'
+      - '@opentelemetry/context-async-hooks'
+      - '@opentelemetry/context-zone'
+      - '@opentelemetry/core'
+      - '@opentelemetry/exporter-logs-otlp-http'
+      - '@opentelemetry/exporter-logs-otlp-proto'
+      - '@opentelemetry/exporter-metrics-otlp-http'
+      - '@opentelemetry/exporter-metrics-otlp-proto'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/exporter-trace-otlp-proto'
+      - '@opentelemetry/instrumentation'
+      - '@opentelemetry/instrumentation-long-task'
+      - '@opentelemetry/instrumentation-runtime-node'
+      - '@opentelemetry/resources'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-metrics'
+      - '@opentelemetry/sdk-node'
+      - '@opentelemetry/sdk-trace'
+      - '@opentelemetry/semantic-conventions'
+      - async-browser-context
+      - page-lifecycle-tracker
+      - zod
+
   '@mark1russell7/cue@2.1.5': {}
 
   '@mark1russell7/files@0.0.13': {}
@@ -2371,8 +2408,6 @@ snapshots:
       - async-browser-context
       - page-lifecycle-tracker
       - zod
-
-  '@mark1russell7/optional@1.7.0': {}
 
   '@mark1russell7/optional@1.7.0': {}
 
