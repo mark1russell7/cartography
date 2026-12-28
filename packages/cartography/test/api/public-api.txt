@@ -772,15 +772,15 @@ export declare function atlasRegionPages(plan: AtlasRegionPlan): RegionAtlas;
 export declare function columnName(index: number): string;
 
 ### dist/render.chunk.d.ts#AttributionOptions
-interface AttributionOptions {
+export interface AttributionOptions {
   readonly scale?: boolean;
 }
 
 ### dist/render.chunk.d.ts#EDGE_TEXT_MM
-declare const EDGE_TEXT_MM = 2.6;
+export declare const EDGE_TEXT_MM = 2.6;
 
 ### dist/render.chunk.d.ts#EdgeMark
-interface EdgeMark {
+export interface EdgeMark {
   readonly edge: FrameEdge;
   readonly x: number;
   readonly y: number;
@@ -790,16 +790,16 @@ interface EdgeMark {
 }
 
 ### dist/render.chunk.d.ts#FRAME_EDGES
-declare const FRAME_EDGES: readonly FrameEdge[];
+export declare const FRAME_EDGES: readonly FrameEdge[];
 
 ### dist/render.chunk.d.ts#FillStyle
-interface FillStyle {
+export interface FillStyle {
   readonly gray?: number;
   readonly hatch?: HatchStyle;
 }
 
 ### dist/render.chunk.d.ts#Filter
-type Filter = {
+export type Filter = {
   readonly all: readonly Filter[];
 } | {
   readonly any: readonly Filter[];
@@ -816,16 +816,16 @@ type Filter = {
 };
 
 ### dist/render.chunk.d.ts#FilterValue
-type FilterValue = string | number | boolean;
+export type FilterValue = string | number | boolean;
 
 ### dist/render.chunk.d.ts#FitOptions
-interface FitOptions {
+export interface FitOptions {
   readonly labelFont?: LabelFont;
   readonly places?: readonly LegendPlace[];
 }
 
 ### dist/render.chunk.d.ts#Frame
-interface Frame {
+export interface Frame {
   readonly projection: Projection;
   readonly center: LatLon;
   readonly scale: number;
@@ -834,7 +834,7 @@ interface Frame {
 }
 
 ### dist/render.chunk.d.ts#FrameAroundOptions
-interface FrameAroundOptions {
+export interface FrameAroundOptions {
   readonly projection: (center: LatLon) => Projection;
   readonly widthMm: number;
   readonly heightMm?: number;
@@ -844,10 +844,10 @@ interface FrameAroundOptions {
 }
 
 ### dist/render.chunk.d.ts#FrameEdge
-type FrameEdge = "top" | "right" | "bottom" | "left";
+export type FrameEdge = "top" | "right" | "bottom" | "left";
 
 ### dist/render.chunk.d.ts#FrameFit
-interface FrameFit {
+export interface FrameFit {
   readonly widthMm: number;
   readonly heightMm: number;
   readonly legendPlace: LegendPlace;
@@ -855,7 +855,7 @@ interface FrameFit {
 }
 
 ### dist/render.chunk.d.ts#FrameView
-interface FrameView {
+export interface FrameView {
   readonly frame: Frame;
   readonly mmPerMeter: number;
   readonly mmPerPlaneMeter: number;
@@ -865,10 +865,10 @@ interface FrameView {
 }
 
 ### dist/render.chunk.d.ts#GeometryKind
-type GeometryKind = "point" | "line" | "area" | "mixed";
+export type GeometryKind = "point" | "line" | "area" | "mixed";
 
 ### dist/render.chunk.d.ts#HatchStyle
-interface HatchStyle {
+export interface HatchStyle {
   readonly angleDegrees: number;
   readonly spacingMm: number;
   readonly widthMm: number;
@@ -876,13 +876,13 @@ interface HatchStyle {
 }
 
 ### dist/render.chunk.d.ts#LabelFont
-interface LabelFont {
+export interface LabelFont {
   readonly family: string;
   readonly measure: (text: string, sizeMm: number) => number;
 }
 
 ### dist/render.chunk.d.ts#LabelLayer
-interface LabelLayer {
+export interface LabelLayer {
   readonly id: string;
   readonly features: readonly Feature[];
   readonly label?: LabelRule | undefined;
@@ -890,7 +890,7 @@ interface LabelLayer {
 }
 
 ### dist/render.chunk.d.ts#LabelPlacement
-interface LabelPlacement {
+export interface LabelPlacement {
   readonly placed: readonly PlacedLabel[];
   readonly skipped: readonly {
     readonly layer: string;
@@ -899,7 +899,7 @@ interface LabelPlacement {
 }
 
 ### dist/render.chunk.d.ts#LabelRule
-interface LabelRule {
+export interface LabelRule {
   readonly properties: readonly string[];
   readonly sizeMm: number;
   readonly priority?: number;
@@ -907,7 +907,7 @@ interface LabelRule {
 }
 
 ### dist/render.chunk.d.ts#Layer
-interface Layer {
+export interface Layer {
   readonly id: string;
   readonly features: readonly Feature[];
   readonly style: Style;
@@ -919,10 +919,10 @@ interface Layer {
 }
 
 ### dist/render.chunk.d.ts#LegendPlace
-type LegendPlace = "below" | "side";
+export type LegendPlace = "below" | "side";
 
 ### dist/render.chunk.d.ts#MapDocument
-interface MapDocument {
+export interface MapDocument {
   readonly id: string;
   readonly title: string;
   readonly frame: Frame;
@@ -934,42 +934,42 @@ interface MapDocument {
 }
 
 ### dist/render.chunk.d.ts#MapMargins
-interface MapMargins {
+export interface MapMargins {
   readonly rightMm: number;
   readonly belowMm: number;
   readonly leastHeightMm: number;
 }
 
 ### dist/render.chunk.d.ts#MapSpace
-interface MapSpace {
+export interface MapSpace {
   readonly widthMm: number;
   readonly heightMm: number;
 }
 
 ### dist/render.chunk.d.ts#MarkPaint
-interface MarkPaint {
+export interface MarkPaint {
   readonly ink?: string;
   readonly paper?: string;
 }
 
 ### dist/render.chunk.d.ts#NICE_SCALE_STEPS
-declare const NICE_SCALE_STEPS: readonly number[];
+export declare const NICE_SCALE_STEPS: readonly number[];
 
 ### dist/render.chunk.d.ts#PaperPoint
-interface PaperPoint {
+export interface PaperPoint {
   readonly x: number;
   readonly y: number;
 }
 
 ### dist/render.chunk.d.ts#PathOptions
-interface PathOptions {
+export interface PathOptions {
   readonly decimals?: number;
   readonly relative?: boolean;
   readonly merge?: boolean;
 }
 
 ### dist/render.chunk.d.ts#PlacedLabel
-interface PlacedLabel {
+export interface PlacedLabel {
   readonly layer: string;
   readonly text: string;
   readonly x: number;
@@ -980,35 +980,35 @@ interface PlacedLabel {
 }
 
 ### dist/render.chunk.d.ts#PointStyle
-interface PointStyle {
+export interface PointStyle {
   readonly symbol: PointSymbol;
   readonly sizeMm: number;
   readonly filled?: boolean;
 }
 
 ### dist/render.chunk.d.ts#PointSymbol
-type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
+export type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
 
 ### dist/render.chunk.d.ts#RenderOptions
-interface RenderOptions {
+export interface RenderOptions {
   readonly labelFont?: LabelFont;
   readonly paths?: PathOptions;
 }
 
 ### dist/render.chunk.d.ts#SCALE_BAR_ROW_MM
-declare const SCALE_BAR_ROW_MM = 4.5;
+export declare const SCALE_BAR_ROW_MM = 4.5;
 
 ### dist/render.chunk.d.ts#ScaleBarLength
-interface ScaleBarLength {
+export interface ScaleBarLength {
   readonly meters: number;
   readonly label: string;
 }
 
 ### dist/render.chunk.d.ts#ScaleBarUnits
-type ScaleBarUnits = "metric" | "imperial" | "both" | "none";
+export type ScaleBarUnits = "metric" | "imperial" | "both" | "none";
 
 ### dist/render.chunk.d.ts#Source
-interface Source {
+export interface Source {
   readonly title: string;
   readonly license: string;
   readonly url?: string;
@@ -1016,96 +1016,96 @@ interface Source {
 }
 
 ### dist/render.chunk.d.ts#StrokeStyle
-interface StrokeStyle {
+export interface StrokeStyle {
   readonly widthMm: number;
   readonly gray?: number;
   readonly dashMm?: readonly number[];
 }
 
 ### dist/render.chunk.d.ts#Style
-interface Style {
+export interface Style {
   readonly stroke?: StrokeStyle;
   readonly fill?: FillStyle;
   readonly point?: PointStyle;
 }
 
 ### dist/render.chunk.d.ts#attributionLines
-declare function attributionLines(map: MapDocument): string[];
+export declare function attributionLines(map: MapDocument): string[];
 
 ### dist/render.chunk.d.ts#checkFilter
-declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
+export declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
 
 ### dist/render.chunk.d.ts#checkFrame
-declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
+export declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
 
 ### dist/render.chunk.d.ts#checkLabelRule
-declare function checkLabelRule(rule: LabelRule, layer: string): void;
+export declare function checkLabelRule(rule: LabelRule, layer: string): void;
 
 ### dist/render.chunk.d.ts#checkMap
-declare function checkMap(map: MapDocument): void;
+export declare function checkMap(map: MapDocument): void;
 
 ### dist/render.chunk.d.ts#checkStyle
-declare function checkStyle(style: Style, layer: string): void;
+export declare function checkStyle(style: Style, layer: string): void;
 
 ### dist/render.chunk.d.ts#edgeMarks
-declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
+export declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
 
 ### dist/render.chunk.d.ts#fitFrame
-declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
+export declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
 
 ### dist/render.chunk.d.ts#frameAround
-declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
+export declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
 
 ### dist/render.chunk.d.ts#frameAttribution
-declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
+export declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
 
 ### dist/render.chunk.d.ts#frameBBox
-declare function frameBBox(frame: Frame): BBox;
+export declare function frameBBox(frame: Frame): BBox;
 
 ### dist/render.chunk.d.ts#frameView
-declare function frameView(frame: Frame): FrameView;
+export declare function frameView(frame: Frame): FrameView;
 
 ### dist/render.chunk.d.ts#geometryKind
-declare function geometryKind(geometry: Geometry): GeometryKind;
+export declare function geometryKind(geometry: Geometry): GeometryKind;
 
 ### dist/render.chunk.d.ts#geometryPath
-declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
+export declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
 
 ### dist/render.chunk.d.ts#grayColor
-declare function grayColor(gray: number): string;
+export declare function grayColor(gray: number): string;
 
 ### dist/render.chunk.d.ts#hatchPattern
-declare function hatchPattern(id: string, hatch: HatchStyle): string;
+export declare function hatchPattern(id: string, hatch: HatchStyle): string;
 
 ### dist/render.chunk.d.ts#labelText
-declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
+export declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
 
 ### dist/render.chunk.d.ts#labelsSvg
-declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
+export declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
 
 ### dist/render.chunk.d.ts#mapLabels
-declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
+export declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
 
 ### dist/render.chunk.d.ts#mapMargins
-declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
+export declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
 
 ### dist/render.chunk.d.ts#matchesFilter
-declare function matchesFilter(filter: Filter, feature: Feature): boolean;
+export declare function matchesFilter(filter: Filter, feature: Feature): boolean;
 
 ### dist/render.chunk.d.ts#mm
-declare function mm(value: number): string;
+export declare function mm(value: number): string;
 
 ### dist/render.chunk.d.ts#niceNumber
-declare function niceNumber(max: number): number;
+export declare function niceNumber(max: number): number;
 
 ### dist/render.chunk.d.ts#niceScale
-declare function niceScale(value: number): number;
+export declare function niceScale(value: number): number;
 
 ### dist/render.chunk.d.ts#northArrowSvg
-declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
+export declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
 
 ### dist/render.chunk.d.ts#placeLabels
-declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
+export declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
   x: number;
   y: number;
   half: number;
@@ -1113,16 +1113,16 @@ declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, fon
 }[]): LabelPlacement;
 
 ### dist/render.chunk.d.ts#pointSymbol
-declare function pointSymbol(point: PointStyle, x: number, y: number): string;
+export declare function pointSymbol(point: PointStyle, x: number, y: number): string;
 
 ### dist/render.chunk.d.ts#renderMap
-declare function renderMap(map: MapDocument, options?: RenderOptions): string;
+export declare function renderMap(map: MapDocument, options?: RenderOptions): string;
 
 ### dist/render.chunk.d.ts#scaleBarLength
-declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
+export declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
 
 ### dist/render.chunk.d.ts#scaleBarSvg
-declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
+export declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
 
 ### dist/render.chunk.d.ts#strokeAttributes
-declare function strokeAttributes(stroke: StrokeStyle): string;
+export declare function strokeAttributes(stroke: StrokeStyle): string;
