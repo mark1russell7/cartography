@@ -196,15 +196,15 @@ interface AtlasUnion {
 }
 
 ### .#AttributionOptions
-interface AttributionOptions {
+export interface AttributionOptions {
   readonly scale?: boolean;
 }
 
 ### .#EDGE_TEXT_MM
-declare const EDGE_TEXT_MM = 2.6;
+export declare const EDGE_TEXT_MM = 2.6;
 
 ### .#EdgeMark
-interface EdgeMark {
+export interface EdgeMark {
   readonly edge: FrameEdge;
   readonly x: number;
   readonly y: number;
@@ -214,16 +214,16 @@ interface EdgeMark {
 }
 
 ### .#FRAME_EDGES
-declare const FRAME_EDGES: readonly FrameEdge[];
+export declare const FRAME_EDGES: readonly FrameEdge[];
 
 ### .#FillStyle
-interface FillStyle {
+export interface FillStyle {
   readonly gray?: number;
   readonly hatch?: HatchStyle;
 }
 
 ### .#Filter
-type Filter = {
+export type Filter = {
   readonly all: readonly Filter[];
 } | {
   readonly any: readonly Filter[];
@@ -240,16 +240,16 @@ type Filter = {
 };
 
 ### .#FilterValue
-type FilterValue = string | number | boolean;
+export type FilterValue = string | number | boolean;
 
 ### .#FitOptions
-interface FitOptions {
+export interface FitOptions {
   readonly labelFont?: LabelFont;
   readonly places?: readonly LegendPlace[];
 }
 
 ### .#Frame
-interface Frame {
+export interface Frame {
   readonly projection: Projection;
   readonly center: LatLon;
   readonly scale: number;
@@ -258,7 +258,7 @@ interface Frame {
 }
 
 ### .#FrameAroundOptions
-interface FrameAroundOptions {
+export interface FrameAroundOptions {
   readonly projection: (center: LatLon) => Projection;
   readonly widthMm: number;
   readonly heightMm?: number;
@@ -268,10 +268,10 @@ interface FrameAroundOptions {
 }
 
 ### .#FrameEdge
-type FrameEdge = "top" | "right" | "bottom" | "left";
+export type FrameEdge = "top" | "right" | "bottom" | "left";
 
 ### .#FrameFit
-interface FrameFit {
+export interface FrameFit {
   readonly widthMm: number;
   readonly heightMm: number;
   readonly legendPlace: LegendPlace;
@@ -279,7 +279,7 @@ interface FrameFit {
 }
 
 ### .#FrameView
-interface FrameView {
+export interface FrameView {
   readonly frame: Frame;
   readonly mmPerMeter: number;
   readonly mmPerPlaneMeter: number;
@@ -289,10 +289,10 @@ interface FrameView {
 }
 
 ### .#GeometryKind
-type GeometryKind = "point" | "line" | "area" | "mixed";
+export type GeometryKind = "point" | "line" | "area" | "mixed";
 
 ### .#HatchStyle
-interface HatchStyle {
+export interface HatchStyle {
   readonly angleDegrees: number;
   readonly spacingMm: number;
   readonly widthMm: number;
@@ -300,13 +300,13 @@ interface HatchStyle {
 }
 
 ### .#LabelFont
-interface LabelFont {
+export interface LabelFont {
   readonly family: string;
   readonly measure: (text: string, sizeMm: number) => number;
 }
 
 ### .#LabelLayer
-interface LabelLayer {
+export interface LabelLayer {
   readonly id: string;
   readonly features: readonly Feature[];
   readonly label?: LabelRule | undefined;
@@ -314,7 +314,7 @@ interface LabelLayer {
 }
 
 ### .#LabelPlacement
-interface LabelPlacement {
+export interface LabelPlacement {
   readonly placed: readonly PlacedLabel[];
   readonly skipped: readonly {
     readonly layer: string;
@@ -323,7 +323,7 @@ interface LabelPlacement {
 }
 
 ### .#LabelRule
-interface LabelRule {
+export interface LabelRule {
   readonly properties: readonly string[];
   readonly sizeMm: number;
   readonly priority?: number;
@@ -331,7 +331,7 @@ interface LabelRule {
 }
 
 ### .#Layer
-interface Layer {
+export interface Layer {
   readonly id: string;
   readonly features: readonly Feature[];
   readonly style: Style;
@@ -343,10 +343,10 @@ interface Layer {
 }
 
 ### .#LegendPlace
-type LegendPlace = "below" | "side";
+export type LegendPlace = "below" | "side";
 
 ### .#MapDocument
-interface MapDocument {
+export interface MapDocument {
   readonly id: string;
   readonly title: string;
   readonly frame: Frame;
@@ -367,42 +367,42 @@ export declare class MapError extends Error {
 type MapErrorCode = "frame" | "id" | "filter" | "style" | "source" | "label" | "atlas";
 
 ### .#MapMargins
-interface MapMargins {
+export interface MapMargins {
   readonly rightMm: number;
   readonly belowMm: number;
   readonly leastHeightMm: number;
 }
 
 ### .#MapSpace
-interface MapSpace {
+export interface MapSpace {
   readonly widthMm: number;
   readonly heightMm: number;
 }
 
 ### .#MarkPaint
-interface MarkPaint {
+export interface MarkPaint {
   readonly ink?: string;
   readonly paper?: string;
 }
 
 ### .#NICE_SCALE_STEPS
-declare const NICE_SCALE_STEPS: readonly number[];
+export declare const NICE_SCALE_STEPS: readonly number[];
 
 ### .#PaperPoint
-interface PaperPoint {
+export interface PaperPoint {
   readonly x: number;
   readonly y: number;
 }
 
 ### .#PathOptions
-interface PathOptions {
+export interface PathOptions {
   readonly decimals?: number;
   readonly relative?: boolean;
   readonly merge?: boolean;
 }
 
 ### .#PlacedLabel
-interface PlacedLabel {
+export interface PlacedLabel {
   readonly layer: string;
   readonly text: string;
   readonly x: number;
@@ -413,14 +413,14 @@ interface PlacedLabel {
 }
 
 ### .#PointStyle
-interface PointStyle {
+export interface PointStyle {
   readonly symbol: PointSymbol;
   readonly sizeMm: number;
   readonly filled?: boolean;
 }
 
 ### .#PointSymbol
-type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
+export type PointSymbol = "circle" | "square" | "triangle" | "diamond" | "cross";
 
 ### .#RegionAtlas
 interface RegionAtlas {
@@ -432,25 +432,25 @@ interface RegionAtlas {
 }
 
 ### .#RenderOptions
-interface RenderOptions {
+export interface RenderOptions {
   readonly labelFont?: LabelFont;
   readonly paths?: PathOptions;
 }
 
 ### .#SCALE_BAR_ROW_MM
-declare const SCALE_BAR_ROW_MM = 4.5;
+export declare const SCALE_BAR_ROW_MM = 4.5;
 
 ### .#ScaleBarLength
-interface ScaleBarLength {
+export interface ScaleBarLength {
   readonly meters: number;
   readonly label: string;
 }
 
 ### .#ScaleBarUnits
-type ScaleBarUnits = "metric" | "imperial" | "both" | "none";
+export type ScaleBarUnits = "metric" | "imperial" | "both" | "none";
 
 ### .#Source
-interface Source {
+export interface Source {
   readonly title: string;
   readonly license: string;
   readonly url?: string;
@@ -458,14 +458,14 @@ interface Source {
 }
 
 ### .#StrokeStyle
-interface StrokeStyle {
+export interface StrokeStyle {
   readonly widthMm: number;
   readonly gray?: number;
   readonly dashMm?: readonly number[];
 }
 
 ### .#Style
-interface Style {
+export interface Style {
   readonly stroke?: StrokeStyle;
   readonly fill?: FillStyle;
   readonly point?: PointStyle;
@@ -484,85 +484,85 @@ export declare function atlasPages(plan: AtlasPlan): Atlas;
 export declare function atlasRegionPages(plan: AtlasRegionPlan): RegionAtlas;
 
 ### .#attributionLines
-declare function attributionLines(map: MapDocument): string[];
+export declare function attributionLines(map: MapDocument): string[];
 
 ### .#checkFilter
-declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
+export declare function checkFilter(filter: unknown, path?: string): asserts filter is Filter;
 
 ### .#checkFrame
-declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
+export declare function checkFrame(frame: Pick<Frame, "scale" | "widthMm" | "heightMm">): void;
 
 ### .#checkLabelRule
-declare function checkLabelRule(rule: LabelRule, layer: string): void;
+export declare function checkLabelRule(rule: LabelRule, layer: string): void;
 
 ### .#checkMap
-declare function checkMap(map: MapDocument): void;
+export declare function checkMap(map: MapDocument): void;
 
 ### .#checkStyle
-declare function checkStyle(style: Style, layer: string): void;
+export declare function checkStyle(style: Style, layer: string): void;
 
 ### .#columnName
 export declare function columnName(index: number): string;
 
 ### .#edgeMarks
-declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
+export declare function edgeMarks(widthMm: number, heightMm: number, texts: Readonly<Partial<Record<FrameEdge, string>>>, measure: (text: string) => number): EdgeMark[];
 
 ### .#fitFrame
-declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
+export declare function fitFrame(map: MapDocument, spaces: readonly MapSpace[], options?: FitOptions): FrameFit;
 
 ### .#frameAround
-declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
+export declare function frameAround(points: readonly LatLon[], options: FrameAroundOptions): Frame;
 
 ### .#frameAttribution
-declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
+export declare function frameAttribution(frame: Frame, sources: readonly Source[], options?: AttributionOptions): string[];
 
 ### .#frameBBox
-declare function frameBBox(frame: Frame): BBox;
+export declare function frameBBox(frame: Frame): BBox;
 
 ### .#frameView
-declare function frameView(frame: Frame): FrameView;
+export declare function frameView(frame: Frame): FrameView;
 
 ### .#geometryKind
-declare function geometryKind(geometry: Geometry): GeometryKind;
+export declare function geometryKind(geometry: Geometry): GeometryKind;
 
 ### .#geometryPath
-declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
+export declare function geometryPath(view: FrameView, geometry: Geometry, options?: PathOptions): string;
 
 ### .#grayColor
-declare function grayColor(gray: number): string;
+export declare function grayColor(gray: number): string;
 
 ### .#hatchPattern
-declare function hatchPattern(id: string, hatch: HatchStyle): string;
+export declare function hatchPattern(id: string, hatch: HatchStyle): string;
 
 ### .#labelText
-declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
+export declare function labelText(rule: LabelRule, feature: Feature): string | undefined;
 
 ### .#labelsSvg
-declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
+export declare function labelsSvg(placement: LabelPlacement, font: LabelFont): string;
 
 ### .#mapLabels
-declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
+export declare function mapLabels(map: MapDocument, options?: RenderOptions): LabelPlacement;
 
 ### .#mapMargins
-declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
+export declare function mapMargins(map: MapDocument, options?: RenderOptions): MapMargins;
 
 ### .#matchesFilter
-declare function matchesFilter(filter: Filter, feature: Feature): boolean;
+export declare function matchesFilter(filter: Filter, feature: Feature): boolean;
 
 ### .#mm
-declare function mm(value: number): string;
+export declare function mm(value: number): string;
 
 ### .#niceNumber
-declare function niceNumber(max: number): number;
+export declare function niceNumber(max: number): number;
 
 ### .#niceScale
-declare function niceScale(value: number): number;
+export declare function niceScale(value: number): number;
 
 ### .#northArrowSvg
-declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
+export declare function northArrowSvg(x: number, y: number, northDegrees: number, paint?: MarkPaint): string;
 
 ### .#placeLabels
-declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
+export declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, font: LabelFont, obstacles?: readonly {
   x: number;
   y: number;
   half: number;
@@ -570,19 +570,19 @@ declare function placeLabels(layers: readonly LabelLayer[], view: FrameView, fon
 }[]): LabelPlacement;
 
 ### .#pointSymbol
-declare function pointSymbol(point: PointStyle, x: number, y: number): string;
+export declare function pointSymbol(point: PointStyle, x: number, y: number): string;
 
 ### .#renderMap
-declare function renderMap(map: MapDocument, options?: RenderOptions): string;
+export declare function renderMap(map: MapDocument, options?: RenderOptions): string;
 
 ### .#scaleBarLength
-declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
+export declare function scaleBarLength(maxMeters: number, units: "metric" | "imperial"): ScaleBarLength;
 
 ### .#scaleBarSvg
-declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
+export declare function scaleBarSvg(x: number, y: number, length: ScaleBarLength, mmPerMeter: number, paint?: MarkPaint): string;
 
 ### .#strokeAttributes
-declare function strokeAttributes(stroke: StrokeStyle): string;
+export declare function strokeAttributes(stroke: StrokeStyle): string;
 
 ### ./catalog#CATALOG
 export declare const CATALOG: readonly (typeof MAP_RECORD)[];
