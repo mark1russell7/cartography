@@ -6,51 +6,51 @@
 
 ## . (dist/index.d.ts): names
 
-EmergencyLayerOptions: dist/index.d.ts#EmergencyLayerOptions
-EvacuationZone: dist/index.d.ts#EvacuationZone
-EvacuationZoneOptions: dist/index.d.ts#EvacuationZoneOptions
-Features: dist/index.d.ts#Features
-MAX_EVACUATION_ZONES: dist/index.d.ts#MAX_EVACUATION_ZONES
-evacuationRouteLayer: dist/index.d.ts#evacuationRouteLayer
-evacuationZoneLayers: dist/index.d.ts#evacuationZoneLayers
-shelterLayer: dist/index.d.ts#shelterLayer
-zoneHatch: dist/index.d.ts#zoneHatch
+EmergencyLayerOptions: .#EmergencyLayerOptions
+EvacuationZone: .#EvacuationZone
+EvacuationZoneOptions: .#EvacuationZoneOptions
+Features: .#Features
+MAX_EVACUATION_ZONES: .#MAX_EVACUATION_ZONES
+evacuationRouteLayer: .#evacuationRouteLayer
+evacuationZoneLayers: .#evacuationZoneLayers
+shelterLayer: .#shelterLayer
+zoneHatch: .#zoneHatch
 
 ## Declarations
 
-### dist/index.d.ts#EmergencyLayerOptions
+### .#EmergencyLayerOptions
 export interface EmergencyLayerOptions {
   readonly id?: string;
   readonly legend?: string;
 }
 
-### dist/index.d.ts#EvacuationZone
+### .#EvacuationZone
 export interface EvacuationZone {
   readonly value: FilterValue;
   readonly legend: string;
 }
 
-### dist/index.d.ts#EvacuationZoneOptions
+### .#EvacuationZoneOptions
 export interface EvacuationZoneOptions {
   readonly property: string;
   readonly zones: readonly EvacuationZone[];
   readonly source: Source;
 }
 
-### dist/index.d.ts#Features
+### .#Features
 export type Features = Layer["features"];
 
-### dist/index.d.ts#MAX_EVACUATION_ZONES
+### .#MAX_EVACUATION_ZONES
 export declare const MAX_EVACUATION_ZONES = 6;
 
-### dist/index.d.ts#evacuationRouteLayer
+### .#evacuationRouteLayer
 export declare function evacuationRouteLayer(features: Features, source: Source, options?: EmergencyLayerOptions): Layer;
 
-### dist/index.d.ts#evacuationZoneLayers
+### .#evacuationZoneLayers
 export declare function evacuationZoneLayers(features: Features, options: EvacuationZoneOptions): Layer[];
 
-### dist/index.d.ts#shelterLayer
+### .#shelterLayer
 export declare function shelterLayer(features: Features, source: Source, options?: EmergencyLayerOptions): Layer;
 
-### dist/index.d.ts#zoneHatch
+### .#zoneHatch
 export declare function zoneHatch(index: number): HatchStyle;
