@@ -201,8 +201,8 @@ importers:
         specifier: ^9.0.0
         version: 9.0.0
       '@mark1russell7/service':
-        specifier: ^0.9.3
-        version: 0.9.4(@opentelemetry/api@1.10.0)
+        specifier: ^0.15.12
+        version: 0.15.12(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)
       '@mark1russell7/ste-lint':
         specifier: ^0.14.0
         version: 0.14.0
@@ -604,8 +604,8 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mark1russell7/algebra@0.8.10':
-    resolution: {integrity: sha512-+BrWHJHSMF/BTOegejCY14W2/3B4gmNhrSwLxitgQF0OYb7NcaovLILnDrDjNtTFgxuuA5Gd2jtlLJprTUO5Yw==}
+  '@mark1russell7/algebra@0.9.24':
+    resolution: {integrity: sha512-88BOnLxZ05RdlGsi0+IBlqrke4zgwepr/vjLELUiwC5ALJ0Lqky5VyAqsx6V5ReYPd4xYb9uERj/HDxZCJHT9g==}
     engines: {node: '>=22.19'}
     peerDependencies:
       zod: ^4.1.0
@@ -613,8 +613,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/algebra@0.9.24':
-    resolution: {integrity: sha512-88BOnLxZ05RdlGsi0+IBlqrke4zgwepr/vjLELUiwC5ALJ0Lqky5VyAqsx6V5ReYPd4xYb9uERj/HDxZCJHT9g==}
+  '@mark1russell7/algebra@0.9.28':
+    resolution: {integrity: sha512-+DvDUw7DwNHHDIKbIp6oIcQir9qSzDIfYEVCwVmleZpk/FGzvn1u49g0JNiV9xmm0Eqk1FMLfz9VeVFn8ZyipA==}
     engines: {node: '>=22.19'}
     peerDependencies:
       zod: ^4.1.0
@@ -643,8 +643,8 @@ packages:
     resolution: {integrity: sha512-z/YDqwiJeAsVWqDOlhBEPninUC7k1veZsQwA0YNGIJ0JW4oywzL9fHAsmUzbCmEc8Ym8/AwJYH/MlhBTQaL/Iw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/collections@0.11.6':
-    resolution: {integrity: sha512-7vYnlTkNTuPia5GXimxVildlFreRrbpZBqNEq92sNzd9e4pNRQ1r+BbAAH8x/uLzBLA3nr5oNJNp64tDs5zA8A==}
+  '@mark1russell7/collections@0.12.5':
+    resolution: {integrity: sha512-2ppARE+EX+IpgP8/pePW4aALhUIpPhgs1BlyzxCvLl3xtMUghINvlFX6UT5qXdRBn5LxOkPjCxGxFqa7z7dS3A==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/collections@0.12.8':
@@ -665,8 +665,8 @@ packages:
     resolution: {integrity: sha512-i43ZLUa2jfIqz3FHm89S226usUWvgQ2dw7Vf58oGifLDNOWdOZAJ7H6ULKeYPpZItKJQkLn97RKxfC53QTZw9w==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/files@0.0.3':
-    resolution: {integrity: sha512-FiiKK/sAbp39ypGv+2XzYRc+s911pdCtu97UQ4LiKmQKHjqPiyocGO48r2YObucxUkQhnm9mCdkiQxW6rFjiAg==}
+  '@mark1russell7/files@0.0.18':
+    resolution: {integrity: sha512-1WidfbdaifatmgW7gyefhpKbJqAxfnJH8maHe1guIpxmUhNKeib7CYFcdMb/PuA8XhN1AebPaRyAAiJ0Tse/Eg==}
     engines: {node: '>=22'}
 
   '@mark1russell7/files@0.1.1':
@@ -679,6 +679,10 @@ packages:
 
   '@mark1russell7/integer@0.1.3':
     resolution: {integrity: sha512-KakhISvwK/Q5NG8t7W+4kcyvaGZlHLIbHUeE4FgSMaIhYiK7kr8xzdu3iZEekNf20HuNXnXYRJPUmGHf1JfyyQ==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/integer@0.1.5':
+    resolution: {integrity: sha512-kH/jzrrY8Z5kuW78owefrOttdt28w9HLELc9m0EZm4YNeemCxazQsozqm3SVCJxsopDxnHRANl3psm1rV3wtIQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/layout-contract@0.12.1':
@@ -768,15 +772,6 @@ packages:
     resolution: {integrity: sha512-28JRJNTTBc0tce+nJG2t2+9V4sRmmoqez+pQkdL38ZE26LoCKJQZLT84W/8i6OlKIohJiMgN7VWPVvLLEECDYA==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/quantity@0.4.8':
-    resolution: {integrity: sha512-E0R4RoDMdNN+oqSCGsWXVIUo/RCGJozvumrBSoBlWcooJ7ALgW3+OxJ3B2PyrMkvBDNSBBEL7jTZ5I53xkaOrQ==}
-    engines: {node: '>=22.19'}
-    peerDependencies:
-      zod: ^4.1.0
-    peerDependenciesMeta:
-      zod:
-        optional: true
-
   '@mark1russell7/quantity@0.6.1':
     resolution: {integrity: sha512-PSLrZOqnYkO//xsvvFT4SgV+s9VQgM6I+UAqRF+Es/L0GDFC4kYnOEQjVgEtJmYt8/xygmizP9yHRAxPbEOMtA==}
     engines: {node: '>=22.19'}
@@ -786,8 +781,21 @@ packages:
       zod:
         optional: true
 
+  '@mark1russell7/quantity@0.8.1':
+    resolution: {integrity: sha512-spvQpFT/Msmr1Np08x/xNHonoi4yE4ZvRuJcZNBvsfdnHcPY57joSeNlKdHmbo6E1gcab7KvJZrap/vE4s71iw==}
+    engines: {node: '>=22.19'}
+    peerDependencies:
+      zod: ^4.1.0
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
   '@mark1russell7/rational@0.1.7':
     resolution: {integrity: sha512-gZi/dKLnrGs/kjP7uLLwq+RUq8rHMcQ+N6aBU581bwGPopWCYtoSrGVTdaunnfC4VkzbOiCXVOaSCBltoREfFQ==}
+    engines: {node: '>=22'}
+
+  '@mark1russell7/rational@0.1.9':
+    resolution: {integrity: sha512-Nbcn8jTk6ZBf//6wLOBDxF1wc+T6f6RKkKaz0HdPuw/sg9oV20NRkdQsZInfdyomFTY7fTKntMwOtC0cwM2FOQ==}
     engines: {node: '>=22'}
 
   '@mark1russell7/rigor-generators@0.1.19':
@@ -802,12 +810,15 @@ packages:
     resolution: {integrity: sha512-5dm3zhuUnByHfSzO5srb3Xf8OgvfSzYAaxZwQDp6hPOYezknqh6kH+WVcKii0gVuqASr/VAbuH6imHuoEviDxw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/service@0.9.4':
-    resolution: {integrity: sha512-Yz13o5BU0XD3mvWRvgrtIq5uuYlIUFxUi47Tl3njfX99s1uG6umDXEZoYiYKxiz+V6oEId2gNl2NFQiZ2qeamQ==}
+  '@mark1russell7/service@0.15.12':
+    resolution: {integrity: sha512-mKM/pruNYaitynZlZLT+qsNFW6EjZTv1snHCR2au72wGcmTjaiuPQwJuemObECtHfGXcwxwUrcv6BiISazZMrQ==}
     engines: {node: '>=22.19'}
     peerDependencies:
       '@grpc/grpc-js': ^1.14.6
+      '@mark1russell7/otel-ts': '>=0.16.9 <0.22.0'
+      '@mark1russell7/sqlite': ^0.10.8
       '@opentelemetry/api': ^1.9.0
+      '@opentelemetry/instrumentation-runtime-node': ^0.38.0
       amqplib: ^2.2.0
       ioredis: ^6.0.0
       mongodb: ^7.7.0
@@ -817,7 +828,13 @@ packages:
     peerDependenciesMeta:
       '@grpc/grpc-js':
         optional: true
+      '@mark1russell7/otel-ts':
+        optional: true
+      '@mark1russell7/sqlite':
+        optional: true
       '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/instrumentation-runtime-node':
         optional: true
       amqplib:
         optional: true
@@ -2164,13 +2181,14 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mark1russell7/algebra@0.8.10':
-    dependencies:
-      '@mark1russell7/quantity': 0.4.8
-
   '@mark1russell7/algebra@0.9.24':
     dependencies:
       '@mark1russell7/quantity': 0.6.1
+      '@mark1russell7/rigor-statistics': 0.2.50
+
+  '@mark1russell7/algebra@0.9.28':
+    dependencies:
+      '@mark1russell7/quantity': 0.8.1
       '@mark1russell7/rigor-statistics': 0.2.50
 
   '@mark1russell7/api-report@0.7.3':
@@ -2210,9 +2228,9 @@ snapshots:
 
   '@mark1russell7/code-shape@0.0.4': {}
 
-  '@mark1russell7/collections@0.11.6':
+  '@mark1russell7/collections@0.12.5':
     dependencies:
-      '@mark1russell7/algebra': 0.8.10
+      '@mark1russell7/algebra': 0.9.28
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-statistics': 0.2.50
     transitivePeerDependencies:
@@ -2292,7 +2310,7 @@ snapshots:
 
   '@mark1russell7/files@0.0.13': {}
 
-  '@mark1russell7/files@0.0.3': {}
+  '@mark1russell7/files@0.0.18': {}
 
   '@mark1russell7/files@0.1.1': {}
 
@@ -2328,6 +2346,8 @@ snapshots:
       - zod
 
   '@mark1russell7/integer@0.1.3': {}
+
+  '@mark1russell7/integer@0.1.5': {}
 
   '@mark1russell7/layout-contract@0.12.1':
     dependencies:
@@ -2372,17 +2392,21 @@ snapshots:
 
   '@mark1russell7/predicates@0.1.8': {}
 
-  '@mark1russell7/quantity@0.4.8':
-    dependencies:
-      '@mark1russell7/rational': 0.1.7
-
   '@mark1russell7/quantity@0.6.1':
     dependencies:
       '@mark1russell7/rational': 0.1.7
 
+  '@mark1russell7/quantity@0.8.1':
+    dependencies:
+      '@mark1russell7/rational': 0.1.9
+
   '@mark1russell7/rational@0.1.7':
     dependencies:
       '@mark1russell7/integer': 0.1.3
+
+  '@mark1russell7/rational@0.1.9':
+    dependencies:
+      '@mark1russell7/integer': 0.1.5
 
   '@mark1russell7/rigor-generators@0.1.19': {}
 
@@ -2393,16 +2417,19 @@ snapshots:
       '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-generators': 0.2.13
 
-  '@mark1russell7/service@0.9.4(@opentelemetry/api@1.10.0)':
+  '@mark1russell7/service@0.15.12(@mark1russell7/otel-ts@0.16.9)(@opentelemetry/api@1.10.0)':
     dependencies:
-      '@mark1russell7/algebra': 0.9.24
-      '@mark1russell7/collections': 0.11.6
-      '@mark1russell7/files': 0.0.3
-      '@mark1russell7/quantity': 0.4.8
+      '@mark1russell7/algebra': 0.9.28
+      '@mark1russell7/collections': 0.12.5
+      '@mark1russell7/files': 0.0.18
+      '@mark1russell7/optional': 1.10.1
+      '@mark1russell7/quantity': 0.8.1
       '@mark1russell7/rational': 0.1.7
       '@mark1russell7/rigor-generators': 0.1.19
+      '@mark1russell7/rigor-statistics': 0.2.50
       '@mark1russell7/text': 0.0.6
     optionalDependencies:
+      '@mark1russell7/otel-ts': 0.16.9
       '@opentelemetry/api': 1.10.0
 
   '@mark1russell7/site-pages@0.9.9':
